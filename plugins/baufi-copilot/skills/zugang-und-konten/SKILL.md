@@ -3,9 +3,9 @@ name: zugang-und-konten
 description: >
   Profil, Europace-Konten und die Erklärung, warum keine Ereignisse ankommen.
   Greift bei Formulierungen wie „Welche Europace-Konten habe ich?“, „Bin ich angemeldet?“,
-  „Warum sehe ich keine Ereignisse?“, „Warum funktioniert der Tagesüberblick nicht?“,
+  „Warum sehe ich keine Ereignisse?“, „Warum funktioniert Alles erledigen nicht?“,
   „Welches Konto ist hinterlegt?“. Nicht für den Inhalt der Ereignisse
-  (dafür tagesueberblick oder vorgang-verlauf).
+  (dafür alles-erledigen oder vorgang-verlauf).
 ---
 
 # Zugang und Konten
@@ -15,7 +15,7 @@ Aufgabe: erklären, mit welchem Konto Claude spricht und warum ein Ereignis-Tool
 ## Ablauf
 
 1. Rufe `get_profile` einmal auf. Keine Parameter.
-2. Für „Warum sehe ich keine Ereignisse?“ zusätzlich nicht selbst `list_recent_events` aufrufen, wenn der Berater nur die Ursache wissen will. Lies die Felder unten und ordne die Ursache zu. Nur wenn er danach die Ereignisse sehen will, gilt der Skill tagesueberblick.
+2. Für „Warum sehe ich keine Ereignisse?“ zusätzlich nicht selbst `list_recent_events` aufrufen, wenn der Berater nur die Ursache wissen will. Lies die Felder unten und ordne die Ursache zu. Nur wenn er danach die Ereignisse sehen will, gilt der Skill alles-erledigen.
 
 Ursache anhand des Profiltexts, in dieser Reihenfolge. Kommt das Tool mit `isError` zurück, diesen Text wiedergeben und nicht erneut aufrufen:
 
