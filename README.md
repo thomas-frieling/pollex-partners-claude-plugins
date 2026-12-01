@@ -26,13 +26,21 @@ Die Einrichtung dauert etwa 10 Minuten und ist einmalig.
 1. Unter **Customize → Plugins** den Reiter **Discover** öffnen.
 2. Im Marktplatz **pollex-partners** das Plugin **baufi-copilot** auswählen und **Add** klicken.
 
-Damit sind der Connector und die Skills installiert. Neue Versionen kommen über den Marktplatz, du musst nichts neu installieren.
+Damit sind der Connector und die Skills installiert. Neue Versionen holst du wie unter [Neue Version holen](#neue-version-holen) beschrieben, neu installieren musst du nicht.
 
 ## 3. Beim Baufi Copilot anmelden
 
 Beim ersten Aufruf fragt Claude nach der Anmeldung beim Baufi Copilot. Melde dich mit **demselben Konto wie in der Copilot-App** an und bestätige die Berechtigungen (Profil lesen, Vorgänge lesen).
 
 Fragt Claude nicht von selbst: unter **Customize** bei den Connectors **Baufi Copilot** öffnen und verbinden.
+
+### Berechtigungen auf „Immer erlauben“ stellen
+
+Standardmäßig fragt Claude vor jedem Zugriff auf den Baufi Copilot nach. Das unterbricht dich bei jedem Schritt. Alle Tools lesen oder zeigen nur an, sie senden und ändern nichts. Du kannst sie deshalb ohne Nachfrage laufen lassen:
+
+1. **Customize → Plugins → Baufi copilot** öffnen.
+2. Den Reiter **Berechtigungen** wählen.
+3. Bei den Tools **Fragen** auf **Immer erlauben** umstellen.
 
 ## 4. Projekt „Polli“ anlegen
 
@@ -71,14 +79,20 @@ Im Projekt „Polli“ einen neuen Chat öffnen und schreiben:
 
 ## So arbeitest du mit Polli
 
-**Alles erledigen.** Sag „Hi Polli“, „Alles erledigen“, „Was gibt's zu tun?“, „Lass mal abarbeiten“ oder „Was gibt's Neues?“. Du siehst die Bereiche mit offenen Fällen, zum Beispiel „Bank fordert nach“ oder „Zusage“. Tippst du auf einen Bereich, gehst du Fall für Fall durch:
+**Alles erledigen.** Sag „Hi Polli“ (dann kommt zuerst ein Startbildschirm mit „Alles erledigen“ und „Vorgang finden“), „Alles erledigen“, „Was gibt's zu tun?“, „Lass mal abarbeiten“ oder „Was gibt's Neues?“. Du siehst die Bereiche mit offenen Fällen, zum Beispiel „Bank fordert nach“ oder „Zusage“. Tippst du auf einen Bereich, gehst du Fall für Fall durch:
 
-- Eine **Aktion** (zum Beispiel „Mail entwerfen“) schickt den Auftrag in den Chat, Polli schreibt dort den Entwurf. Danach geht es mit „Weiter mit …“ beim selben Fall weiter.
-- **Erledigt** und **Später** haken den Fall ab bzw. legen ihn zurück. Mit ‹ und › blätterst du.
+- **Antwort entwerfen** schickt den Auftrag in den Chat, Polli zeigt dort den Entwurf (siehe unten). Danach geht es oben mit „Weiter mit …“ beim selben Fall weiter.
+- **Erledigt** und **Später** haken den Fall ab bzw. legen ihn zurück. Blättern geht mit Zurück und Weiter, über die Punkte oder durch Wischen.
+- **Verlauf zeigen** zeigt alle Ereignisse des Vorgangs der letzten 8 Tage, direkt in der Ansicht.
 - Am Ende eines Bereichs siehst du die Bilanz und springst zum nächsten Bereich.
 - Unter **Läuft · nur zur Info** steht, was nichts von dir braucht.
 
 Erledigt, Später und Gelesen merkt sich Polli im Moment nur, solange die Ansicht offen ist.
+
+**Antwort entwerfen.** Im Fall auf „Antwort entwerfen“ tippen oder schreiben: „Schreib Familie Müller wegen der Gehaltsnachweise.“ Polli holt die Kontaktdaten aus dem Vorgang und zeigt den Entwurf, umschaltbar zwischen **Mail** und **Nachricht**:
+- Mail: bearbeiten, **Entwurf speichern** (legt ihn in deinem Postfach an, wenn ein Mail-Connector wie Microsoft 365 in Claude verbunden ist) oder **In Mail öffnen**.
+- Nachricht: kurzer Text, **In WhatsApp öffnen** oder **Als SMS öffnen** direkt beim Kunden, oder **Kopieren**. Das geht nur, wenn im Vorgang eine Handynummer steht.
+- „Anders formulieren“: kürzer, förmlicher oder persönlicher.
 
 **Ein Vorgang im Detail.** „Was ist bei Vorgang AB1234 diese Woche passiert?“ oder „Was war bei Familie Müller?“
 
@@ -86,9 +100,26 @@ Erledigt, Später und Gelesen merkt sich Polli im Moment nur, solange die Ansich
 
 ## Was Polli nicht tut
 
-- Polli verschickt nichts und ändert nichts in Europace. Sie schreibt nur Entwürfe im Chat.
+- Polli verschickt nichts und ändert nichts in Europace. Sie schreibt nur Entwürfe; senden machst du selbst.
+- Kontaktdaten (Mail, Telefon) holt Polli nur, wenn du eine Antwort entwirfst, und speichert sie nicht.
 - Polli liest keine Postfächer für „Alles erledigen“. Grundlage sind die Ereignisse aus dem Baufi Copilot.
 - Testdaten (`TEST_MODUS`) holt Polli nur, wenn du ausdrücklich danach fragst.
+
+## Neue Version holen
+
+Claude holt neue Versionen des Plugins nicht immer sofort von selbst. So holst du sie:
+
+1. **Customize → Plugins** öffnen und das Plugin **Baufi copilot** anklicken.
+2. Oben rechts das **„…“-Menü** öffnen und **Nach Updates suchen** klicken.
+3. Kurz warten: Erst passiert eine Weile nichts, dann wird der Knopf **Aktualisieren** aktiv.
+4. **Aktualisieren** klicken.
+5. Einen **neuen Chat** öffnen. Ein laufender Chat arbeitet mit der alten Version weiter.
+
+Welche Version installiert ist, steht in der Plugin-Ansicht rechts unter **Version**.
+
+Gut zu wissen:
+- Der Connector **baufi-copilot** erscheint zusätzlich in deiner Liste als eigener Eintrag. Das ist kein doppelter Connector, sondern derselbe, der zum Plugin gehört. **Nicht entfernen:** Wer den Connector entfernt, trennt damit auch das Plugin.
+- Neue Tools des Baufi Copilot (zum Beispiel „Alles erledigen“) kommen direkt vom Server und sind in jedem neuen Chat aktuell. Die Skills dagegen, also wie Polli arbeitet und worauf sie anspringt, kommen erst mit einer neuen Plugin-Version. Steht beim Tippen von `/` noch ein alter Skill-Name, ist die neue Version noch nicht da.
 
 ## Wenn etwas nicht klappt
 
@@ -102,6 +133,7 @@ Erledigt, Später und Gelesen merkt sich Polli im Moment nur, solange die Ansich
 | Dieses Tool steht nur Finanzierungsmaklern zur Verfügung | Dein Konto hat nicht die Rolle Finanzierungsmakler – Pollex Partners kontaktieren. |
 | Zu viele Abfragen | Eine Minute warten, dann neu fragen. |
 | Keine Ereignisse, obwohl etwas passiert ist | „Warum sehe ich keine Ereignisse?“ fragen. |
+| Polli kennt eine neue Funktion noch nicht | [Neue Version holen](#neue-version-holen). |
 
 Bei Fragen oder Fehlern: Pollex Partners. Nenne dabei die Server-Version aus „Bin ich angemeldet?“.
 
