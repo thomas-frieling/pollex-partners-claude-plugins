@@ -7,8 +7,8 @@
     {
       "name": "baufi-copilot",
       "source": "./plugins/baufi-copilot",
-      "description": "Baufi Copilot in Claude: Profil, Europace-Konten und die letzten Vorgangsereignisse des angemeldeten Beraters.",
-      "version": "0.1.8"
+      "description": "Baufi Copilot in Claude: Alles erledigen (offene Fälle Fall für Fall abarbeiten), Verlauf eines Vorgangs, Profil und Europace-Konten des angemeldeten Beraters.",
+      "version": "0.1.9"
     }
   ]
 }

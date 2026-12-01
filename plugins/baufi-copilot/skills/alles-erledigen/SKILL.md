@@ -50,6 +50,7 @@ Fehlt das Tool oder liefert es einen Fehler, stattdessen wie folgt als Text antw
 
 ## Regeln
 
+- Fehlen die Tools des Baufi Copilot ganz (Connector nicht verbunden oder nicht angemeldet), sag das in einem Satz: Der Berater soll den Connector Baufi Copilot in Claude verbinden bzw. neu anmelden. Nichts erfinden und nicht aus dem Gedächtnis antworten.
 - Nur lesen. Kein Postfach öffnen, keine Mail suchen, nichts senden. Nichts in Europace anlegen oder ändern, keinen Antrag auslösen. `alles_erledigen` ist nur Anzeige.
 - Nichts anzeigen, was nicht in einem Ereignis steht. `was`, `merkmale` und `naechster_schritt` nur daraus.
 - `TEST_MODUS` nur, wenn der Berater ausdrücklich Testdaten oder den Testmodus verlangt. Sonst immer `ECHT_GESCHAEFT`.

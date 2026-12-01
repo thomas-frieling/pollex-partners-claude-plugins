@@ -31,6 +31,7 @@ Aufgabe: die Ereignisse eines genannten Vorgangs oder eines genannten Kunden der
 
 ## Regeln
 
+- Fehlen die Tools des Baufi Copilot ganz (Connector nicht verbunden oder nicht angemeldet), sag das in einem Satz: Der Berater soll den Connector Baufi Copilot in Claude verbinden bzw. neu anmelden. Nichts erfinden und nicht aus dem Gedächtnis antworten.
 - Nichts versenden, nichts in Europace anlegen oder ändern, keine E-Mail und keinen Antrag auslösen.
 - `TEST_MODUS` nur, wenn der Berater ausdrücklich Testdaten oder den Testmodus verlangt. Sonst immer `ECHT_GESCHAEFT`.
 - Nichts erfinden. Nur den Text von `get_case_events`. Ist eine Angabe „—“ oder leer, sie weglassen.
