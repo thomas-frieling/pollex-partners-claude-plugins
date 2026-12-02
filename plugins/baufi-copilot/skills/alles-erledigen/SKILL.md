@@ -1,8 +1,8 @@
 ---
 name: alles-erledigen
 description: >
-  „Alles erledigen“: die offenen Fälle des angemeldeten Finanzierungsmaklers aus den letzten
-  Vorgangsereignissen zum Abarbeiten zeigen, Fall für Fall. Greift bei Formulierungen wie
+  „Alles erledigen“: die offenen Punkte des angemeldeten Finanzierungsmaklers aus den letzten
+  Vorgangsereignissen zum Abarbeiten zeigen, Punkt für Punkt. Greift bei Formulierungen wie
   „Alles erledigen“, „Was gibt's zu tun?“, „Was liegt an?“, „To-dos“, „Lass mal abarbeiten“,
   „Was gibt's Neues?“, „Was ist heute passiert?“, „Was ist seit gestern passiert?“,
   „Morgenüberblick“, „Was muss ich heute wissen?“. Auch bei einer bloßen Begrüßung wie
@@ -25,7 +25,7 @@ Aufgabe: aus den letzten Ereignissen über alle Konten des angemeldeten Beraters
    - `konto` weglassen (alle Konten des Beraters)
 2. Ereignisse nur aus dem Tooltext. Er ist bereits nach Wichtigkeit sortiert. Klassifikation, Kategorien und Wichtigkeit kommen vom Server. Übernimm sie, bewerte sie nicht neu.
 3. Will der Berater den vollständigen Verlauf eines einzelnen Vorgangs, `get_case_events` mit `vorgang` aufrufen (Nummer oder Name). Meldungen in `list_recent_events` sind gekürzt.
-4. Rufe danach `alles_erledigen` genau einmal auf. Es zeigt nur an, es liest und schreibt nichts und merkt sich nichts. Der Berater sieht eine Übersicht der Bereiche, arbeitet dann Fall für Fall ab (Antwort entwerfen, Verlauf, Erledigt, Später, Blättern) und bekommt am Ende eine Bilanz. Übergib:
+4. Rufe danach `alles_erledigen` genau einmal auf. Es zeigt nur an, es liest und schreibt nichts und merkt sich nichts. Der Berater sieht eine Übersicht der Bereiche, arbeitet dann Punkt für Punkt ab (Antwort entwerfen, Verlauf, Erledigt, Später, Blättern) und bekommt am Ende eine Bilanz. Übergib:
    - `ansicht`: `start` bei einer bloßen Begrüßung wie „Hi Polli“ (Startbildschirm mit Alles erledigen und Vorgang finden), sonst weglassen.
    - `zeitraum`: die Zeile „Seit:“ aus dem Tooltext.
    - `bereiche`: alles, was eine Antwort, eine Unterlage, eine Frist oder einen Anruf verlangt. Ein Bereich pro Kategorie aus dem Tooltext, `titel` = der Name der Kategorie wie geliefert, in der Reihenfolge des Tooltexts. `art` wählt nur die Farbe (`nachforderung`, `unterlagen`, `ablehnung`, `zusage`, `anfrage`, `termin`, `wiedervorlage`, im Zweifel `sonstiges`). `hinweis` optional: eine Zeile, zum Beispiel die nächste Frist.

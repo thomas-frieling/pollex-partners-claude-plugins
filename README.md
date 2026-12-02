@@ -75,11 +75,11 @@ In die Projektanweisung gehört nur, was dich persönlich betrifft. Wie Polli ar
 Im Projekt „Polli“ einen neuen Chat öffnen und schreiben:
 
 - **„Bin ich angemeldet?“** – Polli zeigt dein Profil, deine Europace-Konten und unten die Server-Version. Klappt das, ist alles verbunden.
-- **„Hi Polli“** – Polli zeigt **„Alles erledigen“**: deine offenen Fälle, nach Bereichen sortiert.
+- **„Hi Polli“** – Polli zeigt **„Alles erledigen“**: deine offenen Punkte, nach Bereichen sortiert.
 
 ## So arbeitest du mit Polli
 
-**Alles erledigen.** Sag „Hi Polli“ (dann kommt zuerst ein Startbildschirm mit „Alles erledigen“ und „Vorgang finden“), „Alles erledigen“, „Was gibt's zu tun?“, „Lass mal abarbeiten“ oder „Was gibt's Neues?“. Du siehst die Bereiche mit offenen Fällen, zum Beispiel „Bank fordert nach“ oder „Zusage“. Tippst du auf einen Bereich, gehst du Fall für Fall durch:
+**Alles erledigen.** Sag „Hi Polli“ (dann kommt zuerst ein Startbildschirm mit „Alles erledigen“ und „Vorgang finden“), „Alles erledigen“, „Was gibt's zu tun?“, „Lass mal abarbeiten“ oder „Was gibt's Neues?“. Du siehst die Bereiche mit offenen Punkten, zum Beispiel „Bank fordert nach“ oder „Zusage“. Tippst du auf einen Bereich, gehst du Punkt für Punkt durch:
 
 - **Antwort entwerfen** schickt den Auftrag in den Chat, Polli zeigt dort den Entwurf (siehe unten). Danach geht es oben mit „Weiter mit …“ beim selben Fall weiter.
 - **Erledigt** und **Später** haken den Fall ab bzw. legen ihn zurück. Blättern geht mit Zurück und Weiter, über die Punkte oder durch Wischen.
