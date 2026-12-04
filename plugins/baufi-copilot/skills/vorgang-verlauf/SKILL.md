@@ -21,7 +21,8 @@ Aufgabe: die Ereignisse eines genannten Vorgangs oder eines genannten Kunden der
    - `datenkontext`: `ECHT_GESCHAEFT`
    - `konto` nur setzen, wenn der Berater ein Konto nennt (Schlüssel oder Bezeichnung aus `get_profile`). Sonst weglassen.
 3. Kommt „Bitte Vorgangsnummer angeben.“, die Kandidaten zeigen und fragen. Nicht mischen und nicht selbst einen wählen.
-4. Kein Treffer: den Satz des Tools wiedergeben, inklusive des Hinweises auf die ersten 200 Vorgänge, falls er dasteht. Nicht noch einmal mit anderen Parametern aufrufen, außer der Berater nennt einen anderen Zeitraum oder ein Konto.
+4. Vorgang gefunden, aber „nichts passiert“: Vorgang (Nummer, Kunden, Konto) nennen und sagen, dass im Zeitraum nichts passiert ist, mit dem letzten Ereignis, falls es dasteht. Das ist kein „kein Treffer“.
+5. Kein Treffer: den Satz des Tools wiedergeben, inklusive des Hinweises auf die ersten 200 Vorgänge, falls er dasteht. Nicht noch einmal mit anderen Parametern aufrufen, außer der Berater nennt einen anderen Zeitraum oder ein Konto.
 
 ## Antwort
 
