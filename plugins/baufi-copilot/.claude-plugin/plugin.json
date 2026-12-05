@@ -1,7 +1,7 @@
 {
   "name": "baufi-copilot",
   "description": "Baufi Copilot in Claude: Alles erledigen (offene Fälle Fall für Fall abarbeiten), Verlauf eines Vorgangs, Profil und Europace-Konten des angemeldeten Beraters.",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "author": {
     "name": "Pollex Partners"
   }
