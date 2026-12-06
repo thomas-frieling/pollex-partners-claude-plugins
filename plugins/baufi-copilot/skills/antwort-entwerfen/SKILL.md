@@ -5,7 +5,8 @@ description: >
   Vorschau und Knöpfen anzeigen. Greift bei „Entwirf eine Mail/WhatsApp/SMS an …“ (auch wenn das aus
   „Alles erledigen“ kommt), „Schreib Familie Müller wegen …“, „Mail an die Beckers“, „WhatsApp an
   Herrn Wagner“, „Lege diese Mail als Entwurf in meinem Outlook an“. Nicht für den Überblick (dafür
-  alles-erledigen) und nicht für den Verlauf eines Vorgangs (dafür vorgang-verlauf).
+  alles-erledigen), nicht für den Verlauf eines Vorgangs (dafür vorgang-verlauf) und nicht für Mails
+  wegen Prolongation oder Anschlussfinanzierung (dafür prolongation).
 ---
 
 # Antwort entwerfen

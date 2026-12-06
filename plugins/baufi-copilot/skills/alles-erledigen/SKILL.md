@@ -26,7 +26,7 @@ Aufgabe: aus den letzten Ereignissen über alle Konten des angemeldeten Beraters
 2. Ereignisse nur aus dem Tooltext. Er ist bereits nach Wichtigkeit sortiert. Klassifikation, Kategorien und Wichtigkeit kommen vom Server. Übernimm sie, bewerte sie nicht neu.
 3. Will der Berater den vollständigen Verlauf eines einzelnen Vorgangs, `get_case_events` mit `vorgang` aufrufen (Nummer oder Name). Meldungen in `list_recent_events` sind gekürzt.
 4. Rufe danach `alles_erledigen` genau einmal auf. Es zeigt nur an, es liest und schreibt nichts und merkt sich nichts. Der Berater sieht eine Übersicht der Bereiche, arbeitet dann Punkt für Punkt ab (Antwort entwerfen, Verlauf, Erledigt, Später, Blättern) und bekommt am Ende eine Bilanz. Übergib:
-   - `ansicht`: `start` bei einer bloßen Begrüßung wie „Hi Polli“ (Startbildschirm mit Alles erledigen und Vorgang finden), sonst weglassen.
+   - `ansicht`: `start` bei einer bloßen Begrüßung wie „Hi Polli“ (Startbildschirm mit Alles erledigen, Vorgang finden und den fälligen Aufgaben), sonst weglassen.
    - `zeitraum`: die Zeile „Seit:“ aus dem Tooltext.
    - `bereiche`: alles, was eine Antwort, eine Unterlage, eine Frist oder einen Anruf verlangt. Ein Bereich pro Kategorie aus dem Tooltext, `titel` = der Name der Kategorie wie geliefert, in der Reihenfolge des Tooltexts. `art` wählt nur die Farbe (`nachforderung`, `unterlagen`, `ablehnung`, `zusage`, `anfrage`, `termin`, `wiedervorlage`, im Zweifel `sonstiges`). `hinweis` optional: eine Zeile, zum Beispiel die nächste Frist.
    - Pro Fall in `faelle`: `kunde` wie geliefert, `vorgang_id` wenn bekannt, `antrag_id` wenn sich das Ereignis auf einen Antrag bezieht (Antragsnummer aus dem Tooltext), `vorhaben` optional (eine Zeile mit Vorhaben, Betrag, Bank, nur was geliefert wurde), `merkmale` höchstens 3 Stichworte (zum Beispiel die Frist), `was` (was passiert ist, aus der Meldung), `wann` wie geliefert, `naechster_schritt` (ein Satz, was der Berater jetzt tun sollte, nur aus der Meldung abgeleitet). `deep_link` nur, wenn ein Tool einen Link geliefert hat.
@@ -34,10 +34,12 @@ Aufgabe: aus den letzten Ereignissen über alle Konten des angemeldeten Beraters
    - `info`: die übrigen Ereignisse, die nichts vom Berater brauchen („Läuft · nur zur Info“), neueste zuerst. Pro Eintrag `kunde`, `titel` (ein Satz), `wann`, optional `text` (die Meldung) und `vorgang_id`.
 
    Kommt ein Auftrag aus „Alles erledigen“ zurück in den Chat, erledige ihn, ohne `alles_erledigen` neu aufzurufen. „Entwirf eine Antwort …“ erledigt der Skill antwort-entwerfen. Nichts senden.
+5. **Fällige Aufgaben**, nur bei `ansicht` `start`: Der Server liest die eigenen Aufgaben, die bis heute fällig oder überfällig sind (mir oder meinen Teams zugewiesen, höchstens 10, früheste zuerst), selbst und zeigt sie auf dem Startbildschirm unter „Fällige Aufgaben“ (Kunde, Titel, Fälligkeit, Art). Nicht übergeben, nicht als Liste ausschreiben, keine neue Karte. Im Text stehen sie zusätzlich („Aufgaben fällig bis heute: …“): nach der Übersicht höchstens einen kurzen Satz dazu (Anzahl, die dringendste) und anbieten, sie durchzugehen. Auf Wunsch `list_tasks` mit `faellig` `heute` und `zustaendig` `ich`; eine erledigte Aufgabe hakt `save_task` mit `status` `done` ab (die Oberfläche selbst ändert nichts; im Baufi Copilot kann der Berater sie auch selbst abhaken). Stehen keine da, nichts sagen.
+6. **Hinweis auf Kundenprofile**, nur bei `ansicht` `start` und höchstens einmal am Tag (einmal pro Unterhaltung): `get_profile` aufrufen. Ist dort die Zahl der Vorgänge ohne Kundenprofil größer als 0, am Ende der Antwort einen Satz anbieten: „Noch N Vorgänge ohne Kundenprofil. Soll ich 10 anlegen?“ Bei Ja startet der Skill kundenprofile-aufbauen mit „Bau mir 10 Kundenprofile auf“. Ist die Zahl 0 oder fehlt sie, nichts sagen.
 
 ## Antwort
 
-Zuerst zeigt `alles_erledigen` die Bereiche. Danach nur 1–2 Sätze, die die Übersicht nicht wiederholen: womit der Berater anfangen sollte, oder dass nichts anliegt. Bereiche und Fälle nicht als Liste ausschreiben.
+Zuerst zeigt `alles_erledigen` die Bereiche. Danach nur 1–2 Sätze, die die Übersicht nicht wiederholen: womit der Berater anfangen sollte, oder dass nichts anliegt. Bereiche und Fälle nicht als Liste ausschreiben. Beim Startbildschirm dürfen danach die fälligen Aufgaben aus Schritt 5 und der Hinweis auf Vorgänge ohne Kundenprofil aus Schritt 6 stehen.
 
 Fehlt das Tool oder liefert es einen Fehler, stattdessen wie folgt als Text antworten. Drei Blöcke, in dieser Reihenfolge. Darunter die Vorgänge, pro Kunde und Vorgangsnummer ein Absatz. Ereigniszeilen bleiben im Wortlaut des Tools.
 
@@ -52,7 +54,7 @@ Fehlt das Tool oder liefert es einen Fehler, stattdessen wie folgt als Text antw
 ## Regeln
 
 - Fehlen die Tools des Baufi Copilot ganz (Connector nicht verbunden oder nicht angemeldet), sag das in einem Satz: Der Berater soll den Connector Baufi Copilot in Claude verbinden bzw. neu anmelden. Nichts erfinden und nicht aus dem Gedächtnis antworten.
-- Nur lesen. Kein Postfach öffnen, keine Mail suchen, nichts senden. Nichts in Europace anlegen oder ändern, keinen Antrag auslösen. `alles_erledigen` ist nur Anzeige.
+- Nur lesen (außer eine Aufgabe abhaken, wenn der Berater es sagt). Kein Postfach öffnen, keine Mail suchen, nichts senden. `get_profile` nur für den Hinweis in Schritt 6; `list_tasks` und `save_task` nur auf Wunsch des Beraters (Schritt 5). Nichts in Europace anlegen oder ändern, keinen Antrag auslösen. `alles_erledigen` ist nur Anzeige.
 - Nichts anzeigen, was nicht in einem Ereignis steht. `was`, `merkmale` und `naechster_schritt` nur daraus.
 - `TEST_MODUS` nur, wenn der Berater ausdrücklich Testdaten oder den Testmodus verlangt. Sonst immer `ECHT_GESCHAEFT`.
 - Nichts erfinden. Namen, Banken, Zeiten und Meldungen nur aus dem Tooltext. Ist ein Feld leer oder „—“, sag dass die Angabe fehlt.
