@@ -8,7 +8,7 @@
       "name": "baufi-copilot",
       "source": "./plugins/baufi-copilot",
       "description": "Baufi Copilot in Claude: Alles erledigen (offene Fälle Fall für Fall abarbeiten), Verlauf eines Vorgangs, Profil und Europace-Konten des angemeldeten Beraters.",
-      "version": "0.1.16"
+      "version": "0.1.17"
     }
   ]
 }
