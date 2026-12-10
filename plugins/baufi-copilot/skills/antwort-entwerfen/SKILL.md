@@ -23,6 +23,7 @@ Aufgabe: eine Antwort an den Kunden entwerfen und als Entwurf zeigen. Gesendet w
 2. Den Entwurf schreiben, sachlich und nur mit Fakten aus dem Auftrag und den Tools. Nichts erfinden: keine Fristen, Beträge, Links oder Unterlagen, die nicht geliefert wurden. Fehlt etwas, eine Platzhalterzeile in eckigen Klammern, zum Beispiel [Upload-Link einfügen].
    - Anrede: so, wie der Berater es in seinen Projektanweisungen festgelegt hat, sonst Sie.
    - Mail: Betreff, Anrede mit Namen, kurzer Text, Gruß mit dem Namen des Beraters (aus `get_profile`, wenn nötig).
+   - Soll der Kunde einen Termin buchen: den Terminlink aus `get_profile` (`konfiguration`, `booking_link`) mit passendem Zweck nehmen, `first_meeting` für ein erstes Gespräch, sonst `follow_up`. Fehlt er, die Zeile [Terminlink einfügen] und nach dem Entwurf einmal anbieten, den Link mit `save_setting` zu speichern.
    - WhatsApp und SMS: zwei bis vier Sätze, ohne Betreff.
 3. Zeigen:
    - **Mail:** als Entwurfskarte im Thread (Claudes eigene Mail-Entwurfskarte, `message_compose_v*`), wenn verfügbar, mit Empfängern, Betreff und Text. Sonst über den Mail-Connector des Beraters (Microsoft 365, sonst zum Beispiel Gmail) als **Entwurf** anlegen und in einem Satz bestätigen, dass er im Ordner Entwürfe liegt. Ist keins von beidem da, den Entwurf als Text im Chat zeigen (An, Betreff, Text) und in einem Satz sagen, dass der Berater Microsoft 365 in Claude verbinden kann.

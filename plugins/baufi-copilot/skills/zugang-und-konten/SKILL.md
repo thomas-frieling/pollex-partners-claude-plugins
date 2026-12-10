@@ -4,7 +4,8 @@ description: >
   Profil, Europace-Konten und die Erklärung, warum keine Ereignisse ankommen.
   Greift bei Formulierungen wie „Welche Europace-Konten habe ich?“, „Bin ich angemeldet?“,
   „Warum sehe ich keine Ereignisse?“, „Warum funktioniert Alles erledigen nicht?“,
-  „Welches Konto ist hinterlegt?“. Nicht für den Inhalt der Ereignisse
+  „Welches Konto ist hinterlegt?“, „Welche Postfächer schaust du an?“, „Mein Calendly-Link für
+  Erstgespräche ist …“, „Meine Projekt-ID ist …“. Nicht für den Inhalt der Ereignisse
   (dafür alles-erledigen oder vorgang-verlauf).
 ---
 
@@ -35,6 +36,16 @@ Ursache anhand des Profiltexts, in dieser Reihenfolge. Kommt das Tool mit `isErr
 - Kurz: höchstens ein kurzer Absatz plus eine Liste. Kein Rollen-Vortrag, wenn der Berater nur die Konten wollte.
 - Fehlt die Zeile `Abrechnungskonto`, den Abrechnungskonten-Namen weglassen.
 - Die Zeile `Server-Version` immer nennen, auch wenn der Berater nicht danach fragt.
+
+## Konfiguration
+
+`get_profile` zeigt auch die Konfiguration für Polli (`konfiguration`) und was noch fehlt (`fehlend`): Claude-Projekt (`claude_project`), Postfächer (`mailbox`), Ablageorte (`file_location`) und Terminlinks (`booking_link`), jeweils mit Zweck und `einstellung_id`.
+
+- „Was hast du eingetragen?“: die Einträge aus `get_profile` kurz auflisten, ohne `einstellung_id`.
+- Nennt der Berater einen neuen Wert („Mein Calendly-Link für Erstgespräche ist …“, „Durchsuch auch info@…“): einmal mit Art, Wert und Zweck bestätigen lassen, dann `save_setting` mit `aktion` `add`. Ändern mit `aktion` `update`, entfernen mit `aktion` `remove`, jeweils mit `einstellung_id` aus `get_profile`.
+- **Claude-Projekt:** Fehlt es (`fehlend`), schau in deinen eigenen Kontext: Läuft dieser Chat in einem Projekt und steht dessen ID dort (zum Beispiel `chan_…` oder eine UUID), sag dem Berater einmal, dass du das Projekt hinterlegen kannst, und speichere die ID nach seinem Okay mit `save_setting` (`aktion` `add`, `art` `claude_project`). Dann kann der Baufi Copilot direkt hierher verlinken. Steht keine ID im Kontext (zum Beispiel ein Chat außerhalb eines Projekts), nicht raten und nicht danach fragen; der Berater kann den Link seines Polli-Projekts nennen oder unter Einstellungen › Polli eintragen.
+- Sagt der Berater etwas zu einem Eintrag („das Postfach nur für Neukunden“), das als `notiz` am Eintrag speichern (`aktion` `update`).
+- Keine Passwörter oder Zugangsdaten speichern; die Konfiguration sagt nur, was du anschauen sollst.
 
 ## Regeln
 
