@@ -5,7 +5,8 @@ description: >
   Greift bei Formulierungen wie „Welche Europace-Konten habe ich?“, „Bin ich angemeldet?“,
   „Warum sehe ich keine Ereignisse?“, „Warum funktioniert Alles erledigen nicht?“,
   „Welches Konto ist hinterlegt?“, „Welche Postfächer schaust du an?“, „Mein Calendly-Link für
-  Erstgespräche ist …“, „Meine Projekt-ID ist …“. Nicht für den Inhalt der Ereignisse
+  Erstgespräche ist …“, „Meine Projekt-ID ist …“, „Ich nehme Gespräche mit Plaud auf“, „Ich nutze
+  keine Aufnahmen“. Nicht für den Inhalt der Ereignisse
   (dafür alles-erledigen oder vorgang-verlauf).
 ---
 
@@ -39,12 +40,14 @@ Ursache anhand des Profiltexts, in dieser Reihenfolge. Kommt das Tool mit `isErr
 
 ## Konfiguration
 
-`get_profile` zeigt auch die Konfiguration für Polli (`konfiguration`) und was noch fehlt (`fehlend`): Claude-Projekt (`claude_project`), Postfächer (`mailbox`), Ablageorte (`file_location`) und Terminlinks (`booking_link`), jeweils mit Zweck und `einstellung_id`.
+`get_profile` zeigt auch die Konfiguration für Polli (`konfiguration`) und was noch fehlt (`fehlend`): Claude-Projekt (`claude_project`), Postfächer (`mailbox`), Ablageorte (`file_location`) und Terminlinks (`booking_link`) und Gesprächsmitschriften und Sprachnotizen (`conversation_record`, mit `zugriff`), jeweils mit Zweck, `einstellung_id` und Änderungsdatum.
 
 - „Was hast du eingetragen?“: die Einträge aus `get_profile` kurz auflisten, ohne `einstellung_id`.
 - Nennt der Berater einen neuen Wert („Mein Calendly-Link für Erstgespräche ist …“, „Durchsuch auch info@…“): einmal mit Art, Wert und Zweck bestätigen lassen, dann `save_setting` mit `aktion` `add`. Ändern mit `aktion` `update`, entfernen mit `aktion` `remove`, jeweils mit `einstellung_id` aus `get_profile`.
 - **Claude-Projekt:** Fehlt es (`fehlend`), schau in deinen eigenen Kontext: Läuft dieser Chat in einem Projekt und steht dessen ID dort (zum Beispiel `chan_…` oder eine UUID), sag dem Berater einmal, dass du das Projekt hinterlegen kannst, und speichere die ID nach seinem Okay mit `save_setting` (`aktion` `add`, `art` `claude_project`). Dann kann der Baufi Copilot direkt hierher verlinken. Steht keine ID im Kontext (zum Beispiel ein Chat außerhalb eines Projekts), nicht raten und nicht danach fragen; der Berater kann den Link seines Polli-Projekts nennen oder unter Einstellungen › Polli eintragen.
 - Sagt der Berater etwas zu einem Eintrag („das Postfach nur für Neukunden“), das als `notiz` am Eintrag speichern (`aktion` `update`).
+- **Gesprächsmitschriften und Sprachnotizen:** Sagt der Berater, womit er aufnimmt oder diktiert, frag nur, was für `zugriff` fehlt (Connector, Cloud-Ordner, lokaler Ordner, per Mail, Projektdateien oder manuell), und speichere mit `save_setting` (`art` `conversation_record`). Unbekanntes oder selbst gebautes Tool: `anbieter` `other`, in `notiz`, wie du an die Texte kommst. Nutzt er nichts: `zugriff` `none` mit seinem Grund in `notiz`; sind noch Quellen eingetragen, erst fragen, ob sie weg sollen, und sie entfernen. Eine neue Quelle ersetzt `none` von selbst.
+- **Nachfragen nach `none`:** Sagt die Notiz „später“, „noch nicht“ oder Ähnliches und ist der Eintrag älter als sechs Wochen (Änderungsdatum), einmal nachfragen, ob sich etwas geändert hat. Bei Nein den Eintrag mit `aktion` `update` und derselben Notiz neu speichern, damit das Datum weiterläuft. Ohne solche Notiz nicht von selbst nachfragen.
 - Keine Passwörter oder Zugangsdaten speichern; die Konfiguration sagt nur, was du anschauen sollst.
 
 ## Regeln
