@@ -2,9 +2,9 @@
 
 Polli ist die KI-Assistenz der Pollex-Partner in Claude. Sie liest deine Vorgänge im Baufi Copilot, zeigt dir, was zu erledigen ist, und schreibt Entwürfe für Mails und Antworten. Senden, Einreichen und Ändern in Europace machst du selbst.
 
-Dieses Repository ist der Plugin-Marktplatz dafür. Er enthält das Plugin **baufi-copilot**: den Connector zum Baufi Copilot und die Skills, mit denen Claude als Polli arbeitet.
+Dieses Repository ist der Plugin-Marktplatz dafür. Er enthält das Plugin **polli**: die Skills, mit denen Claude als Polli arbeitet, und den Connector **baufi-copilot** zum Baufi Copilot.
 
-Die Einrichtung dauert etwa 10 Minuten und ist einmalig.
+Die Einrichtung dauert etwa 10 Minuten und ist einmalig. **Neu dabei?** Dann geh nach der Schritt-für-Schritt-Anleitung in [SETUP.md](SETUP.md) vor; sie enthält auch den Connector mit Client-ID und Secret, den du von Pollex Partners bekommst.
 
 ## Was du brauchst
 
@@ -24,7 +24,9 @@ Die Einrichtung dauert etwa 10 Minuten und ist einmalig.
 ## 2. Plugin installieren
 
 1. Unter **Customize → Plugins** den Reiter **Discover** öffnen.
-2. Im Marktplatz **pollex-partners** das Plugin **baufi-copilot** auswählen und **Add** klicken.
+2. Im Marktplatz **pollex-partners** das Plugin **polli** auswählen und **Add** klicken.
+
+> Hattest du vorher das Plugin **baufi-copilot** installiert? Dann dieses zuerst unter **Customize → Plugins** entfernen und **polli** neu hinzufügen. Fragt Claude danach nach der Anmeldung beim Baufi Copilot, wie in Schritt 3 anmelden.
 
 Damit sind der Connector und die Skills installiert. Neue Versionen holst du wie unter [Neue Version holen](#neue-version-holen) beschrieben, neu installieren musst du nicht.
 
@@ -74,29 +76,28 @@ In die Projektanweisung gehört nur, was dich persönlich betrifft. Wie Polli ar
 
 Im Projekt „Polli“ einen neuen Chat öffnen und schreiben:
 
-- **„Bin ich angemeldet?“** – Polli zeigt dein Profil, deine Europace-Konten und unten die Server-Version. Klappt das, ist alles verbunden.
-- **„Hi Polli“** – Polli zeigt **„Alles erledigen“**: deine offenen Punkte, nach Bereichen sortiert.
+- **„Polli-Status“** – Polli zeigt dein Profil, deine Europace-Konten, deine Konfiguration und unten die Server-Version. Klappt das, ist alles verbunden.
+- **„Hi Polli“** – Polli zeigt, was ansteht: neue Ereignisse, fällige Aufgaben und Neues aus dem Kundenportal.
 
 ## So arbeitest du mit Polli
 
-**Alles erledigen.** Sag „Hi Polli“ (dann kommt zuerst ein Startbildschirm mit „Alles erledigen“ und „Vorgang finden“), „Alles erledigen“, „Was gibt's zu tun?“, „Lass mal abarbeiten“ oder „Was gibt's Neues?“. Du siehst die Bereiche mit offenen Punkten, zum Beispiel „Bank fordert nach“ oder „Zusage“. Tippst du auf einen Bereich, gehst du Punkt für Punkt durch:
+Polli arbeitet im Chat, als Text. Die einzige Ansicht mit eigener Oberfläche ist der **Polli-Status**; in Claude-Projekten zeigt Claude solche Ansichten im Moment gar nicht an, dann kommt er als Text.
 
-- **Antwort entwerfen** schickt den Auftrag in den Chat, Polli zeigt dort den Entwurf (siehe unten). Danach geht es oben mit „Weiter mit …“ beim selben Fall weiter.
-- **Erledigt** und **Später** haken den Fall ab bzw. legen ihn zurück. Blättern geht mit Zurück und Weiter, über die Punkte oder durch Wischen.
-- **Verlauf zeigen** zeigt alle Ereignisse des Vorgangs der letzten 8 Tage, direkt in der Ansicht.
-- Am Ende eines Bereichs siehst du die Bilanz und springst zum nächsten Bereich.
-- Unter **Läuft · nur zur Info** steht, was nichts von dir braucht.
+**Alles erledigen.** Sag „Hi Polli“, „Alles erledigen“, „Was gibt's zu tun?“, „Lass mal abarbeiten“ oder „Was gibt's Neues?“. Polli zeigt kurz, was ansteht, nach Dringlichkeit: die neuen Ereignisse nach Bereichen (zum Beispiel „Bank fordert nach“), deine fälligen Aufgaben und was Kunden im Kundenportal getan haben. Dann sagst du, womit du anfangen willst („Fang mit Müller an“), und gehst es Punkt für Punkt im Chat durch. Was im Kundenportal neu ist, markierst du im Baufi Copilot unter Kunden › Heute als gesehen.
 
-Erledigt, Später und Gelesen merkt sich Polli im Moment nur, solange die Ansicht offen ist.
+**Antwort entwerfen.** „Schreib Familie Müller wegen der Gehaltsnachweise.“ Polli holt die Kontaktdaten aus dem Vorgang und zeigt eine Mail als Claudes Mail-Entwurf (zum Bearbeiten und Senden, sonst als Entwurf in deinem Postfach, wenn ein Mail-Connector wie Microsoft 365 verbunden ist). WhatsApp und SMS schreibt Polli als Text zum Kopieren. „Anders formulieren“: kürzer, förmlicher oder persönlicher.
 
-**Antwort entwerfen.** Im Fall auf „Antwort entwerfen“ tippen oder schreiben: „Schreib Familie Müller wegen der Gehaltsnachweise.“ Polli holt die Kontaktdaten aus dem Vorgang und zeigt den Entwurf, umschaltbar zwischen **Mail** und **Nachricht**:
-- Mail: bearbeiten, **Entwurf speichern** (legt ihn in deinem Postfach an, wenn ein Mail-Connector wie Microsoft 365 in Claude verbunden ist) oder **In Mail öffnen**.
-- Nachricht: kurzer Text, **In WhatsApp öffnen** oder **Als SMS öffnen** direkt beim Kunden, oder **Kopieren**. Das geht nur, wenn im Vorgang eine Handynummer steht.
-- „Anders formulieren“: kürzer, förmlicher oder persönlicher.
+**Eingang einsortieren (geplant).** Polli kann regelmäßig im Hintergrund nachsehen, was neu ist: neue Vorgänge, Mails mit neuen Anfragen und das Kundenportal. Daraus legt sie Kundenprofile an oder aktualisiert sie und legt für jede neue Anfrage eine Chance „Neue Finanzierung“ mit der Aufgabe „Neue Anfrage bearbeiten“ an. Rückfragen stellt sie dabei nicht; was unklar ist, wird eine Aufgabe „Profil prüfen“. Einrichten: im Projekt „Polli“ eine geplante Aufgabe anlegen, zum Beispiel stündlich zu Bürozeiten, mit dem Text:
+
+```text
+Eingang einsortieren seit 2h. Keine Rückfragen, am Ende kurze Zusammenfassung.
+```
+
+Die Aufgaben erscheinen dann bei „Hi Polli“ unter den fälligen Aufgaben.
 
 **Ein Vorgang im Detail.** „Was ist bei Vorgang AB1234 diese Woche passiert?“ oder „Was war bei Familie Müller?“
 
-**Konten und Anmeldung.** „Welche Europace-Konten habe ich?“, „Warum sehe ich keine Ereignisse?“
+**Konten, Anmeldung und Konfiguration.** „Polli-Status“, „Welche Europace-Konten habe ich?“, „Warum sehe ich keine Ereignisse?“
 
 ## Was Polli nicht tut
 
@@ -109,7 +110,7 @@ Erledigt, Später und Gelesen merkt sich Polli im Moment nur, solange die Ansich
 
 Claude holt neue Versionen des Plugins nicht immer sofort von selbst. So holst du sie:
 
-1. **Customize → Plugins** öffnen und das Plugin **Baufi copilot** anklicken.
+1. **Customize → Plugins** öffnen und das Plugin **Polli** anklicken.
 2. Oben rechts das **„…“-Menü** öffnen und **Nach Updates suchen** klicken.
 3. Kurz warten: Erst passiert eine Weile nichts, dann wird der Knopf **Aktualisieren** aktiv.
 4. **Aktualisieren** klicken.
@@ -118,8 +119,8 @@ Claude holt neue Versionen des Plugins nicht immer sofort von selbst. So holst d
 Welche Version installiert ist, steht in der Plugin-Ansicht rechts unter **Version**.
 
 Gut zu wissen:
-- Der Connector **baufi-copilot** erscheint zusätzlich in deiner Liste als eigener Eintrag. Das ist kein doppelter Connector, sondern derselbe, der zum Plugin gehört. **Nicht entfernen:** Wer den Connector entfernt, trennt damit auch das Plugin.
-- Neue Tools des Baufi Copilot (zum Beispiel „Alles erledigen“) kommen direkt vom Server und sind in jedem neuen Chat aktuell. Die Skills dagegen, also wie Polli arbeitet und worauf sie anspringt, kommen erst mit einer neuen Plugin-Version. Steht beim Tippen von `/` noch ein alter Skill-Name, ist die neue Version noch nicht da.
+- Der Connector **baufi-copilot** erscheint zusätzlich in deiner Liste als eigener Eintrag. Das ist kein doppelter Connector, sondern derselbe, der zum Plugin **polli** gehört. **Nicht entfernen:** Wer den Connector entfernt, trennt damit auch das Plugin.
+- Neue Tools des Baufi Copilot kommen direkt vom Server und sind in jedem neuen Chat aktuell. Die Skills dagegen, also wie Polli arbeitet und worauf sie anspringt, kommen erst mit einer neuen Plugin-Version. Steht beim Tippen von `/` noch ein alter Skill-Name, ist die neue Version noch nicht da.
 
 ## Wenn etwas nicht klappt
 

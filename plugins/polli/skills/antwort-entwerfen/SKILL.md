@@ -3,11 +3,14 @@ name: antwort-entwerfen
 description: >
   Antwort an Kunden zu einem Vorgang entwerfen: Mail als Entwurfskarte im Thread (sonst als
   Outlook-Entwurf), WhatsApp oder SMS als Text zum Kopieren. Greift bei „Entwirf eine
-  Mail/WhatsApp/SMS an …“ (auch wenn das aus „Alles erledigen“ kommt), „Schreib Familie Müller wegen
+  Mail/WhatsApp/SMS an …“ (auch beim Abarbeiten in „Alles erledigen“), „Schreib Familie Müller wegen
   …“, „Mail an die Beckers“, „WhatsApp an Herrn Wagner“, „Lege diese Mail als Entwurf in meinem
   Outlook an“. Nicht für den Überblick (dafür alles-erledigen), nicht für den Verlauf eines Vorgangs
   (dafür vorgang-verlauf) und nicht für Mails wegen Prolongation oder Anschlussfinanzierung (dafür
   prolongation).
+metadata:
+  trigger: manual
+  tools: get_case_contacts, get_case_events, get_customer, get_profile, save_setting
 ---
 
 # Antwort entwerfen
@@ -17,8 +20,7 @@ Aufgabe: eine Antwort an den Kunden entwerfen und als Entwurf zeigen. Gesendet w
 ## Ablauf
 
 1. Kanal und Empfänger klären.
-   - Kommt der Auftrag aus „Alles erledigen“, stehen Kanal (`mail`, `whatsapp` oder `sms`), Empfänger mit Mail-Adresse bzw. Nummer, Kunde, Vorgang und Anlass im Kontext. Genau diese nehmen, keine Kontakte dazunehmen und `get_case_contacts` nicht aufrufen.
-   - Sonst: Vorgangsnummer klären (steht sie im Auftrag, nimm sie, sonst `get_case_events` mit dem Namen, bei mehreren Treffern nachfragen). Dann `get_case_contacts` genau einmal: `vorgang` immer, `antrag` nur, wenn der Auftrag eine Antragsnummer nennt. Kanal wie gewünscht, sonst Mail. Mail an alle Antragsteller mit Mail-Adresse, WhatsApp und SMS nur an Antragsteller 1 mit `messagingNumber`.
+   - Vorgangsnummer klären (steht sie im Auftrag, nimm sie, sonst `get_case_events` mit dem Namen, bei mehreren Treffern nachfragen). Dann `get_case_contacts` genau einmal: `vorgang` immer, `antrag` nur, wenn der Auftrag eine Antragsnummer nennt. Kanal wie gewünscht, sonst Mail. Mail an alle Antragsteller mit Mail-Adresse, WhatsApp und SMS nur an Antragsteller 1 mit `messagingNumber`.
    - Kontaktdaten nicht als Liste im Chat ausschreiben.
 2. Den Entwurf schreiben, sachlich und nur mit Fakten aus dem Auftrag und den Tools. Nichts erfinden: keine Fristen, Beträge, Links oder Unterlagen, die nicht geliefert wurden. Fehlt etwas, eine Platzhalterzeile in eckigen Klammern, zum Beispiel [Upload-Link einfügen].
    - Anrede: so, wie der Berater es in seinen Projektanweisungen festgelegt hat, sonst Sie.
@@ -42,6 +44,6 @@ Kommt „Lege diese Mail als Entwurf in meinem Outlook an“: über den Mail-Con
 
 - Fehlen die Tools des Baufi Copilot ganz (Connector nicht verbunden oder nicht angemeldet), sag das in einem Satz: Der Berater soll den Connector Baufi Copilot in Claude verbinden bzw. neu anmelden. Nichts erfinden und nicht aus dem Gedächtnis antworten.
 - Senden nur nach Klick des Beraters auf Senden in der Entwurfskarte oder seinem ausdrücklichen Okay im Chat. Nie von dir aus senden, auch keinen Outlook-Entwurf. Nichts in Europace ändern.
-- Mail-Adressen und Telefonnummern nur genau so, wie sie aus „Alles erledigen“, `get_case_contacts`, dem Kundenprofil (`get_customer`) oder vom Berater kommen. Keine Adresse und keine Nummer raten oder umformen.
+- Mail-Adressen und Telefonnummern nur genau so, wie sie aus `get_case_contacts`, dem Kundenprofil (`get_customer`) oder vom Berater kommen. Keine Adresse und keine Nummer raten oder umformen.
 - `TEST_MODUS` nur, wenn der Berater ausdrücklich Testdaten verlangt.
-- Kommt ein Fehlertext zurück, nicht erneut aufrufen. Sag in einem Satz, was der Berater tun kann (siehe Skill zugang-und-konten).
+- Kommt ein Fehlertext zurück, nicht erneut aufrufen. Sag in einem Satz, was der Berater tun kann (siehe Skill polli-status).

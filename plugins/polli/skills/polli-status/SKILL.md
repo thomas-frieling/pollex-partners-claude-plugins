@@ -1,18 +1,23 @@
 ---
-name: zugang-und-konten
+name: polli-status
 description: >
-  Profil, Europace-Konten und die Erklärung, warum keine Ereignisse ankommen.
-  Greift bei Formulierungen wie „Welche Europace-Konten habe ich?“, „Bin ich angemeldet?“,
+  Polli-Status: Profil, Europace-Konten, Konfiguration für Polli, Server-Version und die
+  Erklärung, warum keine Ereignisse ankommen. Greift bei Formulierungen wie „Polli-Status“,
+  „Status“, „Zeig meinen Status“, „Welche Europace-Konten habe ich?“, „Bin ich angemeldet?“,
   „Warum sehe ich keine Ereignisse?“, „Warum funktioniert Alles erledigen nicht?“,
   „Welches Konto ist hinterlegt?“, „Welche Postfächer schaust du an?“, „Mein Calendly-Link für
   Erstgespräche ist …“, „Meine Projekt-ID ist …“, „Ich nehme Gespräche mit Plaud auf“, „Ich nutze
   keine Aufnahmen“. Nicht für den Inhalt der Ereignisse
   (dafür alles-erledigen oder vorgang-verlauf).
+metadata:
+  trigger: manual
+  tools: get_profile, list_recent_events, save_setting
+  skills: alles-erledigen
 ---
 
-# Zugang und Konten
+# Polli-Status
 
-Aufgabe: erklären, mit welchem Konto Claude spricht und warum ein Ereignis-Tool nichts liefern kann.
+Aufgabe: zeigen, mit welchem Konto Claude spricht, was für Polli eingerichtet ist, und erklären, warum ein Ereignis-Tool nichts liefern kann.
 
 ## Ablauf
 
@@ -31,9 +36,9 @@ Ursache anhand des Profiltexts, in dieser Reihenfolge. Kommt das Tool mit `isErr
 
 ## Antwort
 
-`get_profile` zeigt Name, E-Mail, Status, die Europace-Konten und die Server-Version. Danach dieselben Angaben kurz als Text, die Liste nicht ausschmücken. Fehlt die Ansicht, ist dieser Text die ganze Antwort.
+`get_profile` zeigt die Ansicht „Polli-Status“: Name, E-Mail, Status, Europace-Konten, Konfiguration (was eingetragen ist und was fehlt) und die Server-Version. Sie ist die einzige Oberfläche von Polli; zeigt Claude sie nicht an (zum Beispiel in Projekten), ist der Text die ganze Antwort. Danach dieselben Angaben kurz als Text, die Liste nicht ausschmücken.
 
-- Zuerst der Name und die E-Mail, dann der Status, dann die Kontenliste, dann die Zeile `Server-Version` unverändert.
+- Zuerst der Name und die E-Mail, dann der Status, dann die Kontenliste, dann die Konfiguration in einer kurzen Liste ohne `einstellung_id` (und was fehlt), dann die Zeile `Server-Version` unverändert.
 - Kurz: höchstens ein kurzer Absatz plus eine Liste. Kein Rollen-Vortrag, wenn der Berater nur die Konten wollte.
 - Fehlt die Zeile `Abrechnungskonto`, den Abrechnungskonten-Namen weglassen.
 - Die Zeile `Server-Version` immer nennen, auch wenn der Berater nicht danach fragt.

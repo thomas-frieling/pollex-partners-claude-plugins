@@ -10,6 +10,10 @@ description: >
   die Prolo-Mail an …“, „Setz Becker auf im Gespräch“, „Gib die Prolongation Becker an Anna“. Nicht
   für Kundenprofile aufbauen (dafür kundenprofile-aufbauen) und nicht für Antworten zu einem
   laufenden Vorgang (dafür antwort-entwerfen).
+metadata:
+  trigger: manual
+  tools: get_case_contacts, get_customer, get_opportunity, get_profile, list_customer_interactions, list_opportunities, list_tasks, save_customer_interactions, save_opportunity, save_setting, save_task
+  skills: kundenprofile-aufbauen
 ---
 
 # Prolongation

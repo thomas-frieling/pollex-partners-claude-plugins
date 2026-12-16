@@ -5,7 +5,10 @@ description: >
   Greift bei Formulierungen wie „Was ist bei Vorgang AB1234 passiert?“,
   „Was war diese Woche bei Familie Müller?“, „Zeig den Verlauf von …“,
   „Welche Bank hat sich zu Antrag … gemeldet?“. Nicht für den Überblick über alle
-  Vorgänge (dafür alles-erledigen) und nicht für Konten oder Anmeldung (dafür zugang-und-konten).
+  Vorgänge (dafür alles-erledigen) und nicht für Konten oder Anmeldung (dafür polli-status).
+metadata:
+  trigger: manual
+  tools: get_case_events, get_profile
 ---
 
 # Vorgangsverlauf

@@ -1,0 +1,8 @@
+{
+  "name": "polli",
+  "description": "Polli, die KI-Assistenz der Pollex-Partner in Claude: Alles erledigen (Überblick und Abarbeiten), Verlauf eines Vorgangs, Antworten entwerfen, Kundenprofile, Prolongationen und Polli-Status. Bringt den Connector Baufi Copilot mit.",
+  "version": "0.1.21",
+  "author": {
+    "name": "Pollex Partners"
+  }
+}
