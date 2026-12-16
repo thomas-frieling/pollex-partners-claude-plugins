@@ -1,14 +1,14 @@
 {
   "name": "pollex-partners",
   "owner": {
-    "name": "Pollex Partners"
+    "name": "Pollex Partners UG (haftungsbeschränkt)"
   },
   "plugins": [
     {
       "name": "polli",
       "source": "./plugins/polli",
-      "description": "Polli, die KI-Assistenz der Pollex-Partner in Claude: Alles erledigen (Überblick und Abarbeiten), Verlauf eines Vorgangs, Antworten entwerfen, Kundenprofile, Prolongationen und Polli-Status. Bringt den Connector Baufi Copilot mit.",
-      "version": "0.1.21"
+      "description": "Polli, die KI-Assistenz von Pollex Partners in Claude: Alles erledigen (Überblick und Abarbeiten), Verlauf eines Vorgangs, Antworten entwerfen, Kundenprofile, Prolongationen und Polli-Status. Bringt den Connector Baufi Copilot mit.",
+      "version": "0.1.22"
     }
   ]
 }
