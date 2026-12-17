@@ -26,7 +26,7 @@ Die Aufgaben erscheinen dann bei „Hi Polli“ unter den fälligen Aufgaben.
 
 **Ein Vorgang im Detail.** „Was ist bei Vorgang AB1234 diese Woche passiert?“ oder „Was war bei Familie Müller?“
 
-**Konten, Anmeldung und Konfiguration.** „Polli-Status“, „Welche Europace-Konten habe ich?“, „Warum sehe ich keine Ereignisse?“
+**Konten, Anmeldung und Konfiguration.** „Polli, richte mich ein“ geht alles einmal mit dir durch und hält die Projektanweisung aktuell. „Polli-Status“, „Welche Europace-Konten habe ich?“, „Warum sehe ich keine Ereignisse?“
 
 ## Was Polli nicht tut
 

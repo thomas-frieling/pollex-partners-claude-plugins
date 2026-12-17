@@ -12,7 +12,7 @@ description: >
 metadata:
   trigger: manual
   tools: get_profile, list_recent_events, save_setting
-  skills: alles-erledigen
+  skills: alles-erledigen, polli-einrichten
 ---
 
 # Polli-Status
@@ -54,6 +54,8 @@ Ursache anhand des Profiltexts, in dieser Reihenfolge. Kommt das Tool mit `isErr
 - **Gesprächsmitschriften und Sprachnotizen:** Sagt der Berater, womit er aufnimmt oder diktiert, frag nur, was für `zugriff` fehlt (Connector, Cloud-Ordner, lokaler Ordner, per Mail, Projektdateien oder manuell), und speichere mit `save_setting` (`art` `conversation_record`). Unbekanntes oder selbst gebautes Tool: `anbieter` `other`, in `notiz`, wie du an die Texte kommst. Nutzt er nichts: `zugriff` `none` mit seinem Grund in `notiz`; sind noch Quellen eingetragen, erst fragen, ob sie weg sollen, und sie entfernen. Eine neue Quelle ersetzt `none` von selbst.
 - **Nachfragen nach `none`:** Sagt die Notiz „später“, „noch nicht“ oder Ähnliches und ist der Eintrag älter als sechs Wochen (Änderungsdatum), einmal nachfragen, ob sich etwas geändert hat. Bei Nein den Eintrag mit `aktion` `update` und derselben Notiz neu speichern, damit das Datum weiterläuft. Ohne solche Notiz nicht von selbst nachfragen.
 - Keine Passwörter oder Zugangsdaten speichern; die Konfiguration sagt nur, was du anschauen sollst.
+- Will der Berater alles einmal durchgehen („Polli, richte mich ein“) oder fehlt mehr als ein Punkt, biete den Skill polli-einrichten an. Er führt Schritt für Schritt durch Projektanweisung und Konfiguration.
+- Das Claude-Projekt zeigt auch die zuletzt eingetragene Projektanweisung. Nicht ausschreiben, nur die Projektvorlage nennen.
 
 ## Regeln
 

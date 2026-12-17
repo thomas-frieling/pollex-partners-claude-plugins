@@ -18,7 +18,7 @@ flowchart TD
     H --> I[[Antwort an den Kunden<br/>antwort-entwerfen]]
     H --> J[Vollständiger Verlauf<br/>get_case_events]
     H --> L[Aufgabe abhaken<br/>save_task]
-    H --> M[Kundenportal: im Copilot ansehen]
+    H --> M[Kundenportal: im Copilot ansehen,<br/>dann mark_portal_seen]
     I --> N{Weiter mit<br/>nächstem Punkt?}
     J --> N
     L --> N

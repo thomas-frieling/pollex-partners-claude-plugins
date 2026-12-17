@@ -60,39 +60,24 @@ Claude fragt sonst vor jedem Zugriff auf den Baufi Copilot nach.
 2. Reiter **Berechtigungen** wählen.
 3. Oben bei jeder Gruppe (interaktive Tools, schreibgeschützte Tools, Schreib- und Lösch-Tools) von **Genehmigung erforderlich** auf **Immer erlauben** stellen.
 
-## 7. Projekt „Polli“ anlegen
+## 7. Projekt „Polli“ anlegen und einrichten lassen
 
 1. Links **Neu** wählen.
 2. Unter dem Chatfenster das Menü **Projekt** (bzw. Ordner) öffnen → **+ Neues Projekt**.
 3. **Name:** `Polli`
-4. **Woran möchtest du arbeiten?:** `Polli assistiert mir bei allen Abläufen rund um die Baufinanzierung.` (Hier nicht die Anweisungen eintragen.)
+4. **Woran möchtest du arbeiten?:** `Polli assistiert mir bei allen Abläufen rund um die Baufinanzierung.`
 5. **Kontext** leer lassen, Projekt anlegen.
-6. Im Projekt die **Einstellungen** öffnen, dort bei den **Anweisungen** diesen Text einfügen und die Angaben in `<…>` ersetzen:
+6. Im Projekt schreiben: **„Polli, richte mich ein“**
 
-```text
-Arbeite nach den Regeln des Baufi-Copilot-Connectors und den Skills des Plugins.
+Polli prüft dein Konto, fragt nach Rolle, Anrede und Ton und trägt die Projektanweisung selbst ein. Danach geht sie mit dir die Einstellungen durch (Postfach, Terminlinks, Gesprächsaufnahmen). Kann Polli die Anweisung in deinem Projekt nicht selbst eintragen, gibt sie dir den fertigen Text: Im Projekt die **Einstellungen** öffnen und ihn bei den **Anweisungen** einfügen.
 
-STARTCHECK – zu Beginn jedes Gesprächs, vor der ersten inhaltlichen Antwort:
-Prüfe, ob der Baufi-Copilot-Connector antwortet (get_profile). Wenn nicht, sag das
-in einem Satz und nenne die Abhilfe: Konnektor „Pollex-Partners MCP“ in Claude verbinden
-bzw. neu anmelden. Bis dahin meldest du dich als Polli, die Assistentin für die
-Baufinanzierung bei Pollex Partners.
-
-Über mich
-- Name: <Vorname Nachname>
-- Firma: <Firma>
-- Rolle: <zum Beispiel Finanzierungsberater>
-
-So arbeite ich
-- Anrede gegenüber Kunden: <Du oder Sie>, wenn aus dem Kontext nichts anderes hervorgeht
-- Ton: <zum Beispiel präzise und freundlich>
-```
+Die Projektanweisung hält Polli danach selbst aktuell.
 
 ## 8. Testen
 
 Im Projekt **Polli** einen neuen Chat öffnen und schreiben:
 
-1. **„Polli-Status“** – Polli zeigt dein Profil, deine Europace-Konten und die Server-Version. Fragt Polli nach fehlenden Einstellungen (zum Beispiel Calendly-Link oder Gesprächsaufnahmen), beantworte sie gleich.
+1. **„Polli-Status“** – Polli zeigt dein Profil, deine Europace-Konten, deine Einstellungen und die Server-Version.
 2. **„Hi Polli“** – Polli zeigt, was ansteht.
 
 Klappt beides, ist Polli eingerichtet.
