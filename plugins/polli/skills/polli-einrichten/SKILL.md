@@ -3,7 +3,7 @@ name: polli-einrichten
 description: >
   Polli einrichten: einmal durch alles führen (Profil und Europace-Konten, Projektanweisung
   ausfüllen und eintragen, Konfiguration, Mail-Konnektor, Test) und die Projektanweisung
-  aktuell halten. Aktuelle Projektvorlage: v1. Installierte Plugin-Version: 0.1.23.
+  aktuell halten. Aktuelle Projektvorlage: v1. Installierte Plugin-Version: 0.1.24.
   Greift bei Formulierungen wie „Polli, richte mich ein“, „Polli einrichten“, „Einrichtung“,
   „Richte das Projekt ein“, „Aktualisiere die Projektanweisung“, und wenn der Startcheck der
   Projektanweisung eine neuere Projektvorlage findet. Nicht für den reinen Status

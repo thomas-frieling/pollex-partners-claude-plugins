@@ -23,7 +23,7 @@ flowchart TD
     K --> L[Aufgabe „Neue Anfrage bearbeiten“<br/>fällig heute]
     L --> Z
     I --> Z
-    Z -. Berater öffnet die Aufgabe .-> M([neue-anfrage-bearbeiten, folgt])
+    Z -. Berater öffnet die Aufgabe .-> M[[neue-anfrage-bearbeiten]]
     classDef auto fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3
     classDef berater fill:#ffedd5,stroke:#ea580c,stroke-width:2px
     classDef polli fill:#dcfce7,stroke:#16a34a

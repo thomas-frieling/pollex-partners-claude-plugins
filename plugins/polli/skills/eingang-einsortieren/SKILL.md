@@ -14,7 +14,7 @@ description: >
 metadata:
   trigger: scheduled
   tools: find_cases_by_person, get_customer, get_profile, list_opportunities, list_recent_events, save_customer, save_opportunity, save_task
-  skills: kundenprofile-aufbauen
+  skills: kundenprofile-aufbauen, neue-anfrage-bearbeiten
 ---
 
 # Eingang einsortieren
@@ -44,9 +44,9 @@ Aufgabe: im Hintergrund dafür sorgen, dass alles Neue im Baufi Copilot richtig 
    - **Unsichere Zuordnung** (zum Beispiel zwei mögliche Profile, nur Name ohne E-Mail): nichts zusammenführen, sondern mit `save_task` eine Aufgabe „Profil prüfen“ (`typ` `check`, `faellig_am` heute) mit kurzer Begründung in `beschreibung` anlegen.
 5. **Neue Anfrage einsortieren**, nur bei neuen Anfragen aus Mails oder neuen Vorgängen ohne Chance:
    - Mit `list_opportunities` (`typ` `new_financing`, `kunde_id`) prüfen, ob der Kunde schon eine offene Chance „Neue Finanzierung“ hat. Registriert sich ein Kunde im Kundenportal, legt der Copilot diese Chance selbst an.
-   - Keine offene: `save_opportunity` mit `kunde_id`, `typ` `new_financing`, `titel` (zum Beispiel „Neue Anfrage über Tippgeber Müller“), `ki_notiz` (Anlass, Quelle mit Datum, Tippgeber falls genannt). Ein neuer Vorgang des Kunden kommt in `vorgaenge`.
+   - Keine offene: `save_opportunity` mit `kunde_id`, `typ` `new_financing`, `titel` (zum Beispiel „Neue Anfrage über Tippgeber Müller“), `ki_notiz` (Anlass, Quelle mit Datum, Tippgeber und Partner wie Bauträger oder Verkäufer, falls genannt). Ein neuer Vorgang des Kunden kommt in `vorgaenge`.
    - Dann mit `save_task` an der Chance (`chance_id`) die Aufgabe „Neue Anfrage bearbeiten“: `typ` `follow_up`, `faellig_am` heute, `beschreibung` mit dem Wichtigsten in zwei Sätzen. Gibt es diese Aufgabe an der Chance schon offen, keine zweite.
-6. Fertig. Keine Mails entwerfen und niemanden kontaktieren: Das macht der Berater, wenn er die Aufgabe abarbeitet.
+6. Fertig. Keine Mails entwerfen und niemanden kontaktieren: Das macht der Berater, wenn er die Aufgabe abarbeitet (Skill neue-anfrage-bearbeiten).
 
 ## Antwort
 

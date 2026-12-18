@@ -12,7 +12,7 @@ description: >
 metadata:
   trigger: manual
   tools: get_case_events, get_profile, list_recent_events, list_tasks, mark_portal_seen, save_task
-  skills: antwort-entwerfen, kundenprofile-aufbauen
+  skills: antwort-entwerfen, kundenprofile-aufbauen, neue-anfrage-bearbeiten, erstgespraech-nachbereiten, kundenportal-verwalten
 ---
 
 # Alles erledigen
@@ -36,8 +36,9 @@ Aufgabe: aus den letzten Ereignissen über alle Konten des angemeldeten Beraters
 5. **Abarbeiten**, wenn der Berater einen Punkt wählt („Fang mit Müller an“, „der erste“, „die Nachforderung“): diesen einen Punkt kurz zeigen (Kunde, Vorgang, was passiert ist, nächster Schritt, nur aus dem Tooltext) und anbieten, was jetzt passt:
    - Antwort an den Kunden: der Skill antwort-entwerfen. Eine Mail zeigst du als Claudes Mail-Entwurfskarte im Thread (`message_compose_v*`), wenn verfügbar, sonst als Outlook-Entwurf über den Mail-Connector; WhatsApp und SMS als Text im Chat zum Kopieren. Gesendet wird nur nach Klick des Beraters auf Senden oder seinem ausdrücklichen Okay.
    - Vollständiger Verlauf: `get_case_events` mit `vorgang` (Nummer oder Name). Meldungen in `list_recent_events` sind gekürzt.
+   - Aufgabe „Neue Anfrage bearbeiten“ oder eine Wiedervorlage dazu: weiter mit dem Skill neue-anfrage-bearbeiten; nach einem Erstgespräch und bei „Unterlagen da?“ mit erstgespraech-nachbereiten.
    - Aufgabe: auf Wunsch `list_tasks` mit `faellig` `heute` und `zustaendig` `ich`; eine erledigte Aufgabe hakt `save_task` mit `status` `done` ab, wenn der Berater es sagt.
-   - Kundenportal: sagen, wer was getan hat; ansehen und abgleichen macht der Berater im Baufi Copilot unter Kunden › Heute. Hat er den Punkt angesehen oder mit dir abgearbeitet, oder sagt er „gesehen“ bzw. „erledigt“, markiere ihn mit `mark_portal_seen` (`chance_id` und `stand` aus dem Block) als gesehen und sag das in einem Halbsatz. Eine Aufgabe dazu hakt das nicht ab; das geht nur mit `save_task`, wenn der Berater es sagt.
+   - Kundenportal: sagen, wer was getan hat. Selbstauskunft ansehen, daraus einen Vorgang anlegen oder einen Abgleich begleiten: weiter mit dem Skill kundenportal-verwalten (abgleichen selbst macht der Berater im Baufi Copilot). Hat er den Punkt angesehen oder mit dir abgearbeitet, oder sagt er „gesehen“ bzw. „erledigt“, markiere ihn mit `mark_portal_seen` (`chance_id` und `stand` aus dem Block) als gesehen und sag das in einem Halbsatz. Eine Aufgabe dazu hakt das nicht ab; das geht nur mit `save_task`, wenn der Berater es sagt.
    Danach den nächsten offenen Punkt vorschlagen („Weiter mit …?“). Was erledigt ist, merkst du dir nur in diesem Gespräch.
 6. **Hinweis auf Kundenprofile**, nur bei einer bloßen Begrüßung und höchstens einmal am Tag (einmal pro Unterhaltung): `get_profile` aufrufen. Ist dort die Zahl der Vorgänge ohne Kundenprofil größer als 0, am Ende der Antwort einen Satz anbieten: „Noch N Vorgänge ohne Kundenprofil. Soll ich 10 anlegen?“ Bei Ja startet der Skill kundenprofile-aufbauen mit „Bau mir 10 Kundenprofile auf“. Ist die Zahl 0 oder fehlt sie, nichts sagen.
 
@@ -57,7 +58,7 @@ Kurz und zum Auswählen, nicht als Bericht. In dieser Reihenfolge, leere Teile w
 ## Regeln
 
 - Fehlen die Tools des Baufi Copilot ganz (Connector nicht verbunden oder nicht angemeldet), sag das in einem Satz: Der Berater soll den Connector Baufi Copilot in Claude verbinden bzw. neu anmelden. Nichts erfinden und nicht aus dem Gedächtnis antworten.
-- Nur lesen (außer eine Aufgabe abhaken, wenn der Berater es sagt, und einen Punkt aus dem Kundenportal als gesehen markieren wie in Schritt 5). Kein Postfach öffnen, keine Mail suchen, nichts senden. `get_profile` nur für den Hinweis in Schritt 6; `list_tasks` und `save_task` nur auf Wunsch des Beraters. Nichts in Europace anlegen oder ändern, keinen Antrag auslösen.
+- Nur lesen (außer eine Aufgabe abhaken, wenn der Berater es sagt, und einen Punkt aus dem Kundenportal als gesehen markieren wie in Schritt 5). Kein Postfach öffnen, keine Mail suchen, nichts senden. `get_profile` nur für den Hinweis in Schritt 6; `list_tasks` und `save_task` nur auf Wunsch des Beraters. Nichts in Europace anlegen oder ändern, keinen Antrag auslösen (einen Vorgang aus der Selbstauskunft legt nur kundenportal-verwalten an).
 - Nichts zeigen, was nicht im Tooltext steht. Was passiert ist und der nächste Schritt nur aus der Meldung.
 - `TEST_MODUS` nur, wenn der Berater ausdrücklich Testdaten oder den Testmodus verlangt. Sonst immer `ECHT_GESCHAEFT`. Im Testmodus gibt es keine Aufgaben und kein Kundenportal.
 - Nichts erfinden. Namen, Banken, Zeiten und Meldungen nur aus dem Tooltext. Ist ein Feld leer oder „—“, sag dass die Angabe fehlt.
