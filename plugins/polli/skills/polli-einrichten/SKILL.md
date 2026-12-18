@@ -2,8 +2,8 @@
 name: polli-einrichten
 description: >
   Polli einrichten: einmal durch alles führen (Profil und Europace-Konten, Projektanweisung
-  ausfüllen und eintragen, Konfiguration, Mail-Konnektor, Test) und die Projektanweisung
-  aktuell halten. Aktuelle Projektvorlage: v1. Installierte Plugin-Version: 0.1.24.
+  ausfüllen und eintragen, Konfiguration, Mail-Konnektor, Hintergrundlauf, Test) und die Projektanweisung
+  aktuell halten. Aktuelle Projektvorlage: v1. Installierte Plugin-Version: 0.1.25.
   Greift bei Formulierungen wie „Polli, richte mich ein“, „Polli einrichten“, „Einrichtung“,
   „Richte das Projekt ein“, „Aktualisiere die Projektanweisung“, und wenn der Startcheck der
   Projektanweisung eine neuere Projektvorlage findet. Nicht für den reinen Status
@@ -11,7 +11,7 @@ description: >
 metadata:
   trigger: manual
   tools: get_profile, save_setting
-  skills: polli-status, alles-erledigen
+  skills: polli-status, eingang-einsortieren, alles-erledigen
 ---
 
 # Polli einrichten
@@ -49,13 +49,30 @@ Geh die Punkte unter „Fehlt noch“ aus `get_profile` einzeln durch, je eine F
 
 ### 4. Mail-Konnektor
 
-Ist in diesem Chat kein Mail-Konnektor da (Microsoft 365 oder Gmail), sag in einem Satz, dass der Berater ihn in Claude verbinden kann, damit Polli Mail-Entwürfe im Postfach ablegt und Mails für Kundenprofile durchsucht. Nicht drängen.
+Ist in diesem Chat kein Mail-Konnektor da (Microsoft 365 oder Gmail), sag in einem Satz, dass der Berater ihn in Claude verbinden kann, damit Polli Mail-Entwürfe im Postfach ablegt und Mails für Kundenprofile durchsucht. Nicht drängen. Ist er da oder verbindet er ihn: sagen, dass er dessen Berechtigungen wie beim Baufi Copilot auf „Immer erlauben“ stellt (Plugins › Konnektor › Berechtigungen), sonst bleibt der Hintergrundlauf an der Freigabe hängen.
 
-### 5. Plugin-Version
+### 5. Hintergrundlauf
+
+Polli soll regelmäßig von selbst nachsehen, was neu ist, und es einsortieren (Skill eingang-einsortieren): Vorgänge, Kundenportal, Postfächer, Mitschriften, Kundenordner. Dafür zwei geplante Aufgaben im Projekt „Polli“. Einmal kurz erklären und mit diesem Vorschlag fragen, ob es so passt:
+
+| Aufgabe | Zeitplan | Auftrag |
+|---|---|---|
+| Eingang einsortieren (stündlich) | Montag bis Freitag, stündlich von 8 bis 19 Uhr | `Eingang einsortieren` |
+| Eingang einsortieren (täglich) | täglich um 7 Uhr, auch am Wochenende | `Eingang einsortieren` |
+
+- Jeder Lauf macht dort weiter, wo der letzte erfolgreiche aufgehört hat; fällt einer aus, holt der nächste ihn nach. Darum steht im Auftrag kein Zeitraum. Die tägliche Aufgabe sorgt dafür, dass auch nachts und am Wochenende nichts liegen bleibt. Im Baufi Copilot zeigt Einstellungen › Polli den letzten Lauf.
+- Hat der Berater schon Aufgaben mit altem Auftrag (`Eingang einsortieren seit 2h` oder ähnlich), den Auftrag auf `Eingang einsortieren` ändern, wenn das geht; sonst sagen, dass er den Zeitraum im Auftrag löschen soll.
+- Sagen, dass jeder Lauf zum Claude-Kontingent des Beraters zählt, auch wenn nichts Neues da ist. Wer weniger will: stündlich durch alle drei Stunden ersetzen oder nur die tägliche Aufgabe nehmen; der Auftrag bleibt gleich.
+- Ohne Mail-Konnektor (Schritt 4) prüfen die Läufe nur Vorgänge und Kundenportal; das kurz erwähnen.
+- **Vorher prüfen:** Gibt es im Projekt schon geplante Aufgaben mit „Eingang einsortieren“, nichts doppelt anlegen; nur fragen, ob der Zeitplan so bleiben soll.
+- **Anlegen:** Claude kann im Projekt selbst geplante Aufgaben anlegen. Nach dem Okay legst du beide selbst an, mit Name, Zeitplan und Auftrag wie oben (Zeitzone Europe/Berlin), und zeigst danach kurz die Tabelle mit dem, was angelegt ist. Nicht den Berater bitten, das selbst zu tun. Nur wenn dir das Werkzeug dafür in diesem Gespräch wirklich fehlt, gib die Werte als Tabelle aus und sag: In Claude im Projekt „Polli“ je eine geplante Aufgabe mit diesem Namen, Zeitplan und Auftrag anlegen.
+- „Später“ ist eine gültige Antwort.
+
+### 6. Plugin-Version
 
 Ist die installierte Plugin-Version (Beschreibung oben) älter als „Neueste Plugin-Version“ aus `get_profile`: **Plugins** → **Polli** → „…“ → **Nach Updates suchen** → **Aktualisieren**, dann einen neuen Chat öffnen. Steht als installierte Version `dev` oder fehlt die neueste, nichts sagen.
 
-### 6. Abschluss
+### 7. Abschluss
 
 Zwei bis drei Zeilen: was eingerichtet ist, was noch fehlt. Dann vorschlagen, im neuen Chat „Hi Polli“ zu schreiben (Skill alles-erledigen).
 

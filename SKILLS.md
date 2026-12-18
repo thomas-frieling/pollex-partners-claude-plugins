@@ -31,6 +31,7 @@ flowchart LR
     neue_anfrage_bearbeiten --> antwort_entwerfen
     neue_anfrage_bearbeiten --> erstgespraech_nachbereiten
     polli_einrichten --> polli_status
+    polli_einrichten --> eingang_einsortieren
     polli_einrichten --> alles_erledigen
     polli_status --> alles_erledigen
     polli_status --> polli_einrichten
@@ -47,12 +48,12 @@ Grau gestrichelt mit ⏱ = läuft als geplante Aufgabe, ohne Rückfragen. Pfeil 
 | --- | --- | --- | --- | --- |
 | [alles-erledigen](plugins/polli/skills/alles-erledigen/SKILL.md) | auf Zuruf | antwort-entwerfen, kundenprofile-aufbauen, neue-anfrage-bearbeiten, erstgespraech-nachbereiten, kundenportal-verwalten | get_case_events, get_profile, list_recent_events, list_tasks, mark_portal_seen, save_task | [flow.md](plugins/polli/skills/alles-erledigen/flow.md) |
 | [antwort-entwerfen](plugins/polli/skills/antwort-entwerfen/SKILL.md) | auf Zuruf | — | get_case_contacts, get_case_events, get_customer, get_profile, save_setting | [flow.md](plugins/polli/skills/antwort-entwerfen/flow.md) |
-| [eingang-einsortieren](plugins/polli/skills/eingang-einsortieren/SKILL.md) | geplant | kundenprofile-aufbauen, neue-anfrage-bearbeiten | find_cases_by_person, get_customer, get_profile, list_opportunities, list_recent_events, save_customer, save_opportunity, save_task | [flow.md](plugins/polli/skills/eingang-einsortieren/flow.md) |
+| [eingang-einsortieren](plugins/polli/skills/eingang-einsortieren/SKILL.md) | geplant | kundenprofile-aufbauen, neue-anfrage-bearbeiten | find_cases_by_person, finish_intake, get_customer, get_profile, list_opportunities, list_recent_events, save_customer, save_opportunity, save_task, start_intake | [flow.md](plugins/polli/skills/eingang-einsortieren/flow.md) |
 | [erstgespraech-nachbereiten](plugins/polli/skills/erstgespraech-nachbereiten/SKILL.md) | auf Zuruf | antwort-entwerfen, kundenportal-verwalten | get_customer, get_opportunity, get_profile, list_case_documents, list_tasks, save_customer_interactions, save_opportunity, save_task | [flow.md](plugins/polli/skills/erstgespraech-nachbereiten/flow.md) |
 | [kundenportal-verwalten](plugins/polli/skills/kundenportal-verwalten/SKILL.md) | auf Zuruf | alles-erledigen, erstgespraech-nachbereiten | create_case_from_self_disclosure, get_opportunity, get_profile, list_tasks, mark_portal_seen, save_task | [flow.md](plugins/polli/skills/kundenportal-verwalten/flow.md) |
 | [kundenprofile-aufbauen](plugins/polli/skills/kundenprofile-aufbauen/SKILL.md) | auf Zuruf | — | find_cases_by_person, find_matching_cases, get_case_loans, get_customer, get_customer_interaction, get_profile, list_customer_interactions, list_unprocessed_cases, save_customer, save_customer_interactions, save_customer_loans, save_opportunity, save_setting, update_customer_summary | [flow.md](plugins/polli/skills/kundenprofile-aufbauen/flow.md) |
 | [neue-anfrage-bearbeiten](plugins/polli/skills/neue-anfrage-bearbeiten/SKILL.md) | auf Zuruf | antwort-entwerfen, erstgespraech-nachbereiten | get_customer, get_opportunity, get_profile, list_tasks, save_customer_interactions, save_opportunity, save_task | [flow.md](plugins/polli/skills/neue-anfrage-bearbeiten/flow.md) |
-| [polli-einrichten](plugins/polli/skills/polli-einrichten/SKILL.md) | auf Zuruf | polli-status, alles-erledigen | get_profile, save_setting | [flow.md](plugins/polli/skills/polli-einrichten/flow.md) |
+| [polli-einrichten](plugins/polli/skills/polli-einrichten/SKILL.md) | auf Zuruf | polli-status, eingang-einsortieren, alles-erledigen | get_profile, save_setting | [flow.md](plugins/polli/skills/polli-einrichten/flow.md) |
 | [polli-status](plugins/polli/skills/polli-status/SKILL.md) | auf Zuruf | alles-erledigen, polli-einrichten | get_profile, list_recent_events, save_setting | [flow.md](plugins/polli/skills/polli-status/flow.md) |
 | [prolongation](plugins/polli/skills/prolongation/SKILL.md) | auf Zuruf | kundenprofile-aufbauen | get_case_contacts, get_customer, get_opportunity, get_profile, list_customer_interactions, list_opportunities, list_tasks, save_customer_interactions, save_opportunity, save_setting, save_task | [flow.md](plugins/polli/skills/prolongation/flow.md) |
 | [vorgang-verlauf](plugins/polli/skills/vorgang-verlauf/SKILL.md) | auf Zuruf | — | get_case_events, get_profile | [flow.md](plugins/polli/skills/vorgang-verlauf/flow.md) |
@@ -64,6 +65,7 @@ Grau gestrichelt mit ⏱ = läuft als geplante Aufgabe, ohne Rückfragen. Pfeil 
 | create_case_from_self_disclosure | kundenportal-verwalten |
 | find_cases_by_person | eingang-einsortieren, kundenprofile-aufbauen |
 | find_matching_cases | kundenprofile-aufbauen |
+| finish_intake | eingang-einsortieren |
 | get_case_contacts | antwort-entwerfen, prolongation |
 | get_case_events | alles-erledigen, antwort-entwerfen, vorgang-verlauf |
 | get_case_loans | kundenprofile-aufbauen |
@@ -84,4 +86,5 @@ Grau gestrichelt mit ⏱ = läuft als geplante Aufgabe, ohne Rückfragen. Pfeil 
 | save_opportunity | eingang-einsortieren, erstgespraech-nachbereiten, kundenprofile-aufbauen, neue-anfrage-bearbeiten, prolongation |
 | save_setting | antwort-entwerfen, kundenprofile-aufbauen, polli-einrichten, polli-status, prolongation |
 | save_task | alles-erledigen, eingang-einsortieren, erstgespraech-nachbereiten, kundenportal-verwalten, neue-anfrage-bearbeiten, prolongation |
+| start_intake | eingang-einsortieren |
 | update_customer_summary | kundenprofile-aufbauen |

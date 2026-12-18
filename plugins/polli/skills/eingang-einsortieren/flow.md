@@ -7,9 +7,10 @@ Legende: grau gestrichelt = Polli arbeitet ohne Rückfrage · orange = Berater e
 ```mermaid
 flowchart TD
     A([⏱ Geplante Aufgabe, z. B. stündlich]) --> B[get_profile: Teams, Konfiguration]
-    B --> C[Alle Eingänge seit dem Zeitraum lesen:<br/>Ticker aus den Vorgängen, Kundenportal,<br/>jeder Eingang aus der Konfiguration:<br/>Postfächer, Mitschriften, Termine,<br/>neue Dateien im Kundenordner, später WhatsApp]
+    B --> S[start_intake: Zeitraum ab dem letzten<br/>erfolgreichen Lauf ★]
+    S --> C[Alle Eingänge seit dem Zeitraum lesen:<br/>Ticker aus den Vorgängen, Kundenportal,<br/>jeder Eingang aus der Konfiguration:<br/>Postfächer, Mitschriften, Termine,<br/>neue Dateien im Kundenordner, später WhatsApp]
     C --> D{Neue Anfrage oder<br/>neuer Vorgang?}
-    D -- nein --> Z([Zusammenfassung])
+    D -- nein --> Z([finish_intake ★ und Zusammenfassung])
     D -- ja --> E{Kundenprofil<br/>im Team da?}
     E -- ja --> F[[Profil aktualisieren<br/>kundenprofile-aufbauen, nur Quellen]]
     E -- nein, mit Vorgang --> G[[Profil anlegen<br/>kundenprofile-aufbauen]]
@@ -27,6 +28,6 @@ flowchart TD
     classDef auto fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3
     classDef berater fill:#ffedd5,stroke:#ea580c,stroke-width:2px
     classDef polli fill:#dcfce7,stroke:#16a34a
-    class A,B,C,D,E,F,G,H,I,J,K,L,Z auto
+    class A,B,S,C,D,E,F,G,H,I,J,K,L,Z auto
     class M berater
 ```

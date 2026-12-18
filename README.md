@@ -6,7 +6,7 @@ Dieses Repository ist der Plugin-Marktplatz dafür. Er enthält das Plugin **pol
 
 ## Einrichtung
 
-Die Einrichtung ist einmalig und Schritt für Schritt in **[SETUP.md](SETUP.md)** beschrieben: Konnektor, Plugin, Berechtigungen, Projekt „Polli“ und Test.
+Die Einrichtung ist einmalig und Schritt für Schritt im Baufi Copilot beschrieben: **Einstellungen** → **Polli** → **Einrichtung** ([app.pollex-partners.de/settings/assistant](https://app.pollex-partners.de/settings/assistant)). Dort stehen auch die Zugangsdaten für den Konnektor: Konnektor, Plugin, Berechtigungen, Projekt „Polli“ und Test.
 
 ## So arbeitest du mit Polli
 
@@ -16,10 +16,10 @@ Polli arbeitet im Chat, als Text. Die einzige Ansicht mit eigener Oberfläche is
 
 **Antwort entwerfen.** „Schreib Familie Müller wegen der Gehaltsnachweise.“ Polli holt die Kontaktdaten aus dem Vorgang und zeigt eine Mail als Claudes Mail-Entwurf (zum Bearbeiten und Senden, sonst als Entwurf in deinem Postfach, wenn ein Mail-Konnektor wie Microsoft 365 verbunden ist). WhatsApp und SMS schreibt Polli als Text zum Kopieren. „Anders formulieren“: kürzer, förmlicher oder persönlicher.
 
-**Eingang einsortieren (geplant).** Polli kann regelmäßig im Hintergrund nachsehen, was neu ist: neue Vorgänge, Mails mit neuen Anfragen und das Kundenportal. Daraus legt sie Kundenprofile an oder aktualisiert sie und legt für jede neue Anfrage eine Chance „Neue Finanzierung“ mit der Aufgabe „Neue Anfrage bearbeiten“ an. Rückfragen stellt sie dabei nicht; was unklar ist, wird eine Aufgabe „Profil prüfen“. Einrichten: im Projekt „Polli“ eine geplante Aufgabe anlegen, zum Beispiel stündlich zu Bürozeiten, mit dem Text:
+**Eingang einsortieren (geplant).** Polli kann regelmäßig im Hintergrund nachsehen, was neu ist: neue Vorgänge, Mails mit neuen Anfragen und das Kundenportal. Daraus legt sie Kundenprofile an oder aktualisiert sie und legt für jede neue Anfrage eine Chance „Neue Finanzierung“ mit der Aufgabe „Neue Anfrage bearbeiten“ an. Rückfragen stellt sie dabei nicht; was unklar ist, wird eine Aufgabe „Profil prüfen“. Jeder Lauf macht dort weiter, wo der letzte erfolgreiche aufgehört hat, und holt ausgefallene Läufe nach. Einrichten: „Polli, richte mich ein“ legt die geplanten Aufgaben im Projekt „Polli“ an (werktags stündlich zu Bürozeiten und täglich morgens), mit dem Auftrag:
 
 ```text
-Eingang einsortieren seit 2h. Keine Rückfragen, am Ende kurze Zusammenfassung.
+Eingang einsortieren
 ```
 
 Die Aufgaben erscheinen dann bei „Hi Polli“ unter den fälligen Aufgaben.
@@ -54,7 +54,7 @@ Gut zu wissen:
 
 | Was Polli sagt | Was du tust |
 |---|---|
-| Der Konnektor ist nicht verbunden | Unter **Plugins** den Konnektor **Pollex-Partners MCP** öffnen und neu verbinden (siehe [SETUP.md](SETUP.md), Schritt 3). |
+| Der Konnektor ist nicht verbunden | Unter **Plugins** den Konnektor **Pollex-Partners MCP** öffnen und neu verbinden (siehe Baufi Copilot → **Einstellungen** → **Polli** → **Einrichtung**, Schritt 3). |
 | Kein Baufi-Copilot-Konto für dieses Login | Mit dem Konto anmelden, das du in der Copilot-App nutzt. |
 | Konto ist nicht freigegeben | Pollex Partners kontaktieren. |
 | Rechtliche Zustimmung ist unvollständig | In der Copilot-App anmelden und die fehlenden Dokumente bestätigen. |

@@ -23,12 +23,16 @@ flowchart TD
     M --> K{Einrichten oder<br/>Aktualisieren?}
     K -- Aktualisieren --> Z([weiter mit dem Anliegen])
     K -- Einrichten --> N[Fehlende Konfiguration einzeln<br/>abfragen, save_setting]
-    N --> O[Mail-Konnektor und Plugin-Version prüfen]
-    O --> R[[alles-erledigen<br/>Hi Polli vorschlagen]]
+    N --> O[Mail-Konnektor prüfen]
+    O --> T{Hintergrundlauf<br/>so anlegen?}
+    T -- ja --> W[Vorhandene prüfen,<br/>zwei geplante Aufgaben<br/>eingang-einsortieren selbst anlegen]
+    T -- später --> V[Plugin-Version prüfen]
+    W --> V
+    V --> R[[alles-erledigen<br/>Hi Polli vorschlagen]]
     classDef auto fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3
     classDef berater fill:#ffedd5,stroke:#ea580c,stroke-width:2px
     classDef polli fill:#dcfce7,stroke:#16a34a
-    class B,P,F,M,O auto
-    class C,H,E,K,Q berater
-    class A,U,D,G,N,S,R,Z polli
+    class B,P,F,M,O,V auto
+    class C,H,E,K,Q,T berater
+    class A,U,D,G,N,S,R,Z,W polli
 ```

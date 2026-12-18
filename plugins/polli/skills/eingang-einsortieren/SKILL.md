@@ -13,7 +13,7 @@ description: >
   („Bau mir 10 Kundenprofile auf“, dafür kundenprofile-aufbauen).
 metadata:
   trigger: scheduled
-  tools: find_cases_by_person, get_customer, get_profile, list_opportunities, list_recent_events, save_customer, save_opportunity, save_task
+  tools: find_cases_by_person, finish_intake, get_customer, get_profile, list_opportunities, list_recent_events, save_customer, save_opportunity, save_task, start_intake
   skills: kundenprofile-aufbauen, neue-anfrage-bearbeiten
 ---
 
@@ -24,9 +24,9 @@ Aufgabe: im Hintergrund dafür sorgen, dass alles Neue im Baufi Copilot richtig 
 ## Ablauf
 
 1. `get_profile` einmal aufrufen: Teams und die Konfiguration des Beraters (`konfiguration`). Bei keinem Team: in einem Satz sagen, dass ein Admin den Berater einem Team zuordnen muss, und aufhören. Bei mehreren Teams gilt das Team aus dem Auftrag der geplanten Aufgabe; steht keins drin, alle Teams und pro Kunde das Team seiner Vorgänge.
-2. **Zeitraum.** Nennt der Auftrag einen Zeitraum („seit 2h“), gilt dieser, sonst die letzten 24 Stunden. Lieber etwas zu lang als zu kurz: Der Lauf darf dasselbe zweimal sehen, weil jeder Schritt vorher prüft, ob es schon erledigt ist.
+2. **Zeitraum.** `start_intake` aufrufen; `seit` nur mitgeben, wenn der Auftrag einen Zeitraum nennt („seit 4h“). Es liefert `lauf_id` und `seit`: ab dem Ende des letzten erfolgreichen Laufs, also auch das, was ausgefallene oder fehlgeschlagene Läufe verpasst haben. Dieses `seit` gilt für alle Eingänge. Der Lauf darf dasselbe zweimal sehen, weil jeder Schritt vorher prüft, ob es schon erledigt ist. Liefert `start_intake` einen Fehler, mit den letzten 24 Stunden weitermachen und es in der Zusammenfassung nennen.
 3. **Alle Eingänge lesen**, nur lesen, jeweils seit dem Zeitraum:
-   - **Ticker aus dem Baufi Copilot, immer:** `list_recent_events` mit `seit` wie in Schritt 2, `nur_relevante` false, `datenkontext` `ECHT_GESCHAEFT`, `format` `kompakt`. Das sind die Ereignisse aus allen Vorgängen (neue Vorgänge, Bankmeldungen, Statuswechsel) und der Block „Neu im Kundenportal“. Er steht nicht in der Konfiguration, gehört aber immer dazu.
+   - **Ticker aus dem Baufi Copilot, immer:** `list_recent_events` mit `seit` aus Schritt 2, `nur_relevante` false, `datenkontext` `ECHT_GESCHAEFT`, `format` `kompakt`. Das sind die Ereignisse aus allen Vorgängen (neue Vorgänge, Bankmeldungen, Statuswechsel) und der Block „Neu im Kundenportal“. Er steht nicht in der Konfiguration, gehört aber immer dazu.
    - **Jeder Eingang aus der Konfiguration**, also jeder Eintrag, über den etwas vom Kunden oder Tippgeber hereinkommt, egal mit welchem Zweck:
      - `mailbox`: das Postfach durchsuchen, alle Ordner (Mail-Connector des Beraters); dazu immer das eigene Postfach.
      - `conversation_record`: Gesprächsmitschriften und Sprachnotizen, je nach `zugriff` wie in Schritt 9 von kundenprofile-aufbauen (Connector, Cloud-Ordner, Mail, Projektdateien; `manual` und `none` überspringen).
@@ -46,7 +46,11 @@ Aufgabe: im Hintergrund dafür sorgen, dass alles Neue im Baufi Copilot richtig 
    - Mit `list_opportunities` (`typ` `new_financing`, `kunde_id`) prüfen, ob der Kunde schon eine offene Chance „Neue Finanzierung“ hat. Registriert sich ein Kunde im Kundenportal, legt der Copilot diese Chance selbst an.
    - Keine offene: `save_opportunity` mit `kunde_id`, `typ` `new_financing`, `titel` (zum Beispiel „Neue Anfrage über Tippgeber Müller“), `ki_notiz` (Anlass, Quelle mit Datum, Tippgeber und Partner wie Bauträger oder Verkäufer, falls genannt). Ein neuer Vorgang des Kunden kommt in `vorgaenge`.
    - Dann mit `save_task` an der Chance (`chance_id`) die Aufgabe „Neue Anfrage bearbeiten“: `typ` `follow_up`, `faellig_am` heute, `beschreibung` mit dem Wichtigsten in zwei Sätzen. Gibt es diese Aufgabe an der Chance schon offen, keine zweite.
-6. Fertig. Keine Mails entwerfen und niemanden kontaktieren: Das macht der Berater, wenn er die Aufgabe abarbeitet (Skill neue-anfrage-bearbeiten).
+6. Keine Mails entwerfen und niemanden kontaktieren: Das macht der Berater, wenn er die Aufgabe abarbeitet (Skill neue-anfrage-bearbeiten).
+7. **Lauf abschließen, immer**, auch wenn nichts Neues da war oder etwas schiefging: `finish_intake` mit `lauf_id`, `ergebnis`, `neue_chancen`, `aktualisierte_profile` und der Zusammenfassung aus „Antwort“ als `zusammenfassung`.
+   - `ok`: alle Eingänge durchgesehen. Ein Eingang, der laut Konfiguration gar nicht erreichbar sein kann (Connector fehlt), macht den Lauf nicht unvollständig; ihn nur nennen.
+   - `partial`: ein Eingang hat mitten im Lauf versagt, „Zu viele Abfragen“ oder der Lauf musste abbrechen. Der nächste Lauf holt den Zeitraum dann nach.
+   - `failed`: kaum etwas ging, zum Beispiel der Ticker nicht.
 
 ## Antwort
 
@@ -65,4 +69,4 @@ Eine kurze Zusammenfassung für den Verlauf der geplanten Aufgabe, höchstens 10
 - Nur Daten aus den Tools und Mails. Keine Felder raten, keine Steuer-ID im Text.
 - Hat ein Kunde eine Kontaktsperre, trotzdem einsortieren, aber in `ki_notiz` und Aufgabe deutlich vermerken.
 - `TEST_MODUS` nie in einer geplanten Aufgabe.
-- Kommt ein Fehlertext zurück, nicht wiederholen. In der Zusammenfassung in einem Satz nennen; „Zu viele Abfragen“ heißt: den Rest beim nächsten Lauf.
+- Kommt ein Fehlertext zurück, nicht wiederholen. In der Zusammenfassung in einem Satz nennen; „Zu viele Abfragen“ heißt: `ergebnis` `partial`, den Rest holt der nächste Lauf.
