@@ -3,7 +3,7 @@ name: polli-einrichten
 description: >
   Polli einrichten: einmal durch alles führen (Profil und Europace-Konten, Projektanweisung
   ausfüllen und eintragen, Konfiguration, Mail-Konnektor, Hintergrundlauf, Test) und die Projektanweisung
-  aktuell halten. Aktuelle Projektvorlage: v1. Installierte Plugin-Version: 0.1.25.
+  aktuell halten. Aktuelle Projektvorlage: v1. Installierte Plugin-Version: 0.1.26.
   Greift bei Formulierungen wie „Polli, richte mich ein“, „Polli einrichten“, „Einrichtung“,
   „Richte das Projekt ein“, „Aktualisiere die Projektanweisung“, und wenn der Startcheck der
   Projektanweisung eine neuere Projektvorlage findet. Nicht für den reinen Status
@@ -49,7 +49,7 @@ Geh die Punkte unter „Fehlt noch“ aus `get_profile` einzeln durch, je eine F
 
 ### 4. Mail-Konnektor
 
-Ist in diesem Chat kein Mail-Konnektor da (Microsoft 365 oder Gmail), sag in einem Satz, dass der Berater ihn in Claude verbinden kann, damit Polli Mail-Entwürfe im Postfach ablegt und Mails für Kundenprofile durchsucht. Nicht drängen. Ist er da oder verbindet er ihn: sagen, dass er dessen Berechtigungen wie beim Baufi Copilot auf „Immer erlauben“ stellt (Plugins › Konnektor › Berechtigungen), sonst bleibt der Hintergrundlauf an der Freigabe hängen.
+Steht in `get_profile` unter „Postfächer im Baufi Copilot“ ein Postfach und hat der Berater keinen Mail-Konnektor in Claude (zum Beispiel IMAP wie IONOS), das Postfach mit `save_setting` als `mailbox` mit `anbieter` `copilot` speichern (Zwecke `customer_profiles` und `financing_process`); dann liest Polli es über den Baufi Copilot. Ist in diesem Chat kein Mail-Konnektor da (Microsoft 365 oder Gmail) und auch kein Postfach im Baufi Copilot, sag in einem Satz, dass der Berater ihn in Claude verbinden kann, damit Polli Mail-Entwürfe im Postfach ablegt und Mails für Kundenprofile durchsucht. Nicht drängen. Ist er da oder verbindet er ihn: sagen, dass er dessen Berechtigungen wie beim Baufi Copilot auf „Immer erlauben“ stellt (Plugins › Konnektor › Berechtigungen), sonst bleibt der Hintergrundlauf an der Freigabe hängen.
 
 ### 5. Hintergrundlauf
 

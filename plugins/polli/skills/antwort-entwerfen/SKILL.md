@@ -10,7 +10,7 @@ description: >
   prolongation).
 metadata:
   trigger: manual
-  tools: get_case_contacts, get_case_events, get_customer, get_profile, save_setting
+  tools: create_mail_draft, get_case_contacts, get_case_events, get_customer, get_profile, save_setting
 ---
 
 # Antwort entwerfen
@@ -28,7 +28,7 @@ Aufgabe: eine Antwort an den Kunden entwerfen und als Entwurf zeigen. Gesendet w
    - Soll der Kunde einen Termin buchen: den Terminlink aus `get_profile` (`konfiguration`, `booking_link`) mit passendem Zweck nehmen, `first_meeting` für ein erstes Gespräch, sonst `follow_up`. Fehlt er, die Zeile [Terminlink einfügen] und nach dem Entwurf einmal anbieten, den Link mit `save_setting` zu speichern.
    - WhatsApp und SMS: zwei bis vier Sätze, ohne Betreff.
 3. Zeigen:
-   - **Mail:** als Entwurfskarte im Thread (Claudes eigene Mail-Entwurfskarte, `message_compose_v*`), wenn verfügbar, mit Empfängern, Betreff und Text. Sonst über den Mail-Connector des Beraters (Microsoft 365, sonst zum Beispiel Gmail) als **Entwurf** anlegen und in einem Satz bestätigen, dass er im Ordner Entwürfe liegt. Ist keins von beidem da, den Entwurf als Text im Chat zeigen (An, Betreff, Text) und in einem Satz sagen, dass der Berater Microsoft 365 in Claude verbinden kann.
+   - **Mail:** als Entwurfskarte im Thread (Claudes eigene Mail-Entwurfskarte, `message_compose_v*`), wenn verfügbar, mit Empfängern, Betreff und Text. Sonst über den Mail-Connector des Beraters (Microsoft 365, sonst zum Beispiel Gmail) oder, bei einem Postfach mit Anbieter `copilot`, mit `create_mail_draft` (bei einer Antwort mit `antwort_auf`) als **Entwurf** anlegen und in einem Satz bestätigen, dass er im Ordner Entwürfe liegt. Ist keins von beidem da, den Entwurf als Text im Chat zeigen (An, Betreff, Text) und in einem Satz sagen, dass der Berater Microsoft 365 in Claude verbinden kann.
    - **WhatsApp und SMS:** dafür gibt es keine Entwurfskarte. Den Text im Chat zum Kopieren zeigen, darüber eine Zeile mit Empfänger und Nummer. Fehlt eine Handynummer, das in einem Satz sagen.
 4. Danach höchstens ein kurzer Satz. Den Entwurf nicht zusätzlich als Text wiederholen, wenn die Karte oder der Outlook-Entwurf ihn schon zeigt.
 
@@ -38,7 +38,7 @@ Schreibt der Berater eine Änderung in den Chat (zum Beispiel kürzer, förmlich
 
 ## Weiter in Outlook
 
-Kommt „Lege diese Mail als Entwurf in meinem Outlook an“: über den Mail-Connector einen **Entwurf** mit genau diesen Angaben anlegen und in einem Satz bestätigen. Nie senden. Ist kein Mail-Connector verbunden, in einem Satz sagen, dass der Berater Microsoft 365 in Claude verbinden kann.
+Kommt „Lege diese Mail als Entwurf in meinem Outlook an“ (oder „in meinem Postfach“): über den Mail-Connector, bei Anbieter `copilot` mit `create_mail_draft`, einen **Entwurf** mit genau diesen Angaben anlegen und in einem Satz bestätigen. Nie senden. Ist kein Mail-Connector verbunden, in einem Satz sagen, dass der Berater Microsoft 365 in Claude verbinden kann.
 
 ## Regeln
 

@@ -13,7 +13,7 @@ description: >
   („Bau mir 10 Kundenprofile auf“, dafür kundenprofile-aufbauen).
 metadata:
   trigger: scheduled
-  tools: find_cases_by_person, finish_intake, get_customer, get_profile, list_opportunities, list_recent_events, save_customer, save_opportunity, save_task, start_intake
+  tools: find_cases_by_person, finish_intake, get_customer, get_mail, get_profile, list_opportunities, list_recent_events, save_customer, save_opportunity, save_task, search_mail, start_intake
   skills: kundenprofile-aufbauen, neue-anfrage-bearbeiten
 ---
 
@@ -28,7 +28,7 @@ Aufgabe: im Hintergrund dafür sorgen, dass alles Neue im Baufi Copilot richtig 
 3. **Alle Eingänge lesen**, nur lesen, jeweils seit dem Zeitraum:
    - **Ticker aus dem Baufi Copilot, immer:** `list_recent_events` mit `seit` aus Schritt 2, `nur_relevante` false, `datenkontext` `ECHT_GESCHAEFT`, `format` `kompakt`. Das sind die Ereignisse aus allen Vorgängen (neue Vorgänge, Bankmeldungen, Statuswechsel) und der Block „Neu im Kundenportal“. Er steht nicht in der Konfiguration, gehört aber immer dazu.
    - **Jeder Eingang aus der Konfiguration**, also jeder Eintrag, über den etwas vom Kunden oder Tippgeber hereinkommt, egal mit welchem Zweck:
-     - `mailbox`: das Postfach durchsuchen, alle Ordner (Mail-Connector des Beraters); dazu immer das eigene Postfach.
+     - `mailbox`: das Postfach durchsuchen, alle Ordner (Mail-Connector des Beraters); dazu immer das eigene Postfach. Bei `anbieter` `copilot` mit `search_mail` (`seit` = Zeitraum, je einmal `ordner` `posteingang` und `gesendet`) und `get_mail`.
      - `conversation_record`: Gesprächsmitschriften und Sprachnotizen, je nach `zugriff` wie in Schritt 9 von kundenprofile-aufbauen (Connector, Cloud-Ordner, Mail, Projektdateien; `manual` und `none` überspringen).
      - `booking_link`: ist ein Connector zum Buchungstool verbunden (zum Beispiel Calendly), die neu gebuchten Termine lesen; ein gebuchter Ersttermin ist ein Eingang.
      - Neue Eingangsarten (zum Beispiel WhatsApp) genauso: Was in der Konfiguration als Eingang steht, wird gelesen, sobald ein Connector dafür da ist.

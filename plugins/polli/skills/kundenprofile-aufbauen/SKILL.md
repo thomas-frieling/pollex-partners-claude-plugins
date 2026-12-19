@@ -13,7 +13,7 @@ description: >
   (dafür alles-erledigen).
 metadata:
   trigger: manual
-  tools: find_cases_by_person, find_matching_cases, get_case_loans, get_customer, get_customer_interaction, get_profile, list_customer_interactions, list_unprocessed_cases, save_customer, save_customer_interactions, save_customer_loans, save_opportunity, save_setting, update_customer_summary
+  tools: find_cases_by_person, find_matching_cases, get_case_loans, get_customer, get_customer_interaction, get_mail, get_profile, list_customer_interactions, list_unprocessed_cases, save_customer, save_customer_interactions, save_customer_loans, save_opportunity, save_setting, search_mail, update_customer_summary
 ---
 
 # Kundenprofile aufbauen
@@ -63,7 +63,7 @@ Aufgabe: Vorgänge, die zur selben Person gehören, einem Kundenprofil zuordnen,
    - Kredite aus anderen Quellen (in `get_customer` „aus Mail/Gespräch“ oder „vom Berater“) bleiben beim Ersetzen der Europace-Kredite stehen. Nicht anfassen und nicht als Europace-Kredit doppelt speichern; ist es derselbe Kredit, das in `notiz` sagen. Kredite aus Mails und Gesprächen kommen in Schritt 9 dazu.
    - Steht „Kredite noch nicht im Cache“ bei einem Vorgang, den Vorgang auslassen und am Ende sagen, dass ein Admin „Vollständiger Aufbau“ starten muss.
 9. **Quellen durchsuchen**, direkt nach den Krediten, einmal pro Kunde. Läuft selbstständig und **ohne Rückfragen** an den Berater.
-   - **Quellen:** die Mails des Beraters (sein Microsoft-365-/Outlook-Connector) und seine Gesprächsmitschriften und Sprachnotizen (siehe unten), dazu die Dateiliste des Kundenordners (siehe unten). Den Inhalt von Dokumenten und Anhängen nie lesen. Ist kein Mail-Connector verbunden, die Mailsuche überspringen und am Ende sagen, welcher Connector fehlt. Mails und Mitschriften nur lesen: nichts senden, nichts verschieben, nichts markieren.
+   - **Quellen:** die Mails des Beraters (sein Microsoft-365-/Outlook-Connector) und seine Gesprächsmitschriften und Sprachnotizen (siehe unten), dazu die Dateiliste des Kundenordners (siehe unten). Den Inhalt von Dokumenten und Anhängen nie lesen. Postfächer mit Anbieter `copilot` (in `get_profile` unter „Postfächer im Baufi Copilot“) liest du mit `search_mail` und `get_mail` statt über einen Mail-Connector: pro Adresse `search_mail` mit `von` und mit `suche`, je `ordner` `posteingang` und `gesendet`, `seit` 365d, Seiten mit `weiter`; die Nachrichten-ID aus dem Ergebnis ist die `quelle_ref`. Ist weder ein Mail-Connector noch ein Postfach im Baufi Copilot da, die Mailsuche überspringen und am Ende sagen, was fehlt. Mails und Mitschriften nur lesen: nichts senden, nichts verschieben, nichts markieren.
    - **Suchen** nach allen bekannten E-Mail-Adressen und Namen der Hauptperson und des Partners (aus `get_customer` und den Vorgängen). Zeitraum: alles, aber höchstens die neuesten 50 Verläufe pro Kunde. Die Mailsuche ist gründlich, nicht nur der Posteingang:
      - Pro bekannter Adresse zweimal suchen: einmal als Absender, einmal als Empfänger (an, cc). Danach nach den Namen.
      - **Keinen Ordner angeben** (folderName weglassen), damit alle Ordner durchsucht werden: Posteingang mit allen Unterordnern, Gesendete Elemente, Archiv und eigene Ordner.

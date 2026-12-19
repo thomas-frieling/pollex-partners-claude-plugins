@@ -45,7 +45,7 @@ Ursache anhand des Profiltexts, in dieser Reihenfolge. Kommt das Tool mit `isErr
 
 ## Konfiguration
 
-`get_profile` zeigt auch die Konfiguration für Polli (`konfiguration`) und was noch fehlt (`fehlend`): Claude-Projekt (`claude_project`), Postfächer (`mailbox`), Ablageorte (`file_location`) und Terminlinks (`booking_link`) und Gesprächsmitschriften und Sprachnotizen (`conversation_record`, mit `zugriff`), jeweils mit Zweck, `einstellung_id` und Änderungsdatum.
+`get_profile` zeigt auch die Konfiguration für Polli (`konfiguration`) und was noch fehlt (`fehlend`): Claude-Projekt (`claude_project`), Postfächer (`mailbox`), Ablageorte (`file_location`) und Terminlinks (`booking_link`) und Gesprächsmitschriften und Sprachnotizen (`conversation_record`, mit `zugriff`), jeweils mit Zweck, `einstellung_id` und Änderungsdatum. Dazu die Postfächer im Baufi Copilot: die im Baufi Copilot verbundenen Postfächer, die Polli über den Baufi Copilot liest, wenn sie in der Konfiguration den Anbieter `copilot` haben.
 
 - „Was hast du eingetragen?“: die Einträge aus `get_profile` kurz auflisten, ohne `einstellung_id`.
 - Nennt der Berater einen neuen Wert („Mein Calendly-Link für Erstgespräche ist …“, „Durchsuch auch info@…“): einmal mit Art, Wert und Zweck bestätigen lassen, dann `save_setting` mit `aktion` `add`. Ändern mit `aktion` `update`, entfernen mit `aktion` `remove`, jeweils mit `einstellung_id` aus `get_profile`.
